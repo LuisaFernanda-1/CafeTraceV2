@@ -565,7 +565,7 @@ body {
             <input type="checkbox" name="remember" id="remember">
             Recordarme
           </label>
-          <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+          <a href="{{ route('password.request') }}" class="forgot-link">¿Olvidaste tu contraseña?</a>
         </div>
 
         {{-- Submit --}}

@@ -27,6 +27,8 @@ class Transaccion extends Model
         'comprobante_pago',
         'notas_comprador',
         'notas_caficultor',
+        'calificacion',
+        'comentario_calificacion',
         'fecha_confirmacion',
         'fecha_entrega',
         'fecha_completada',

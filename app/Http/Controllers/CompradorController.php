@@ -82,10 +82,10 @@ class CompradorController extends Controller
             $query->where('comercio_justo', true);
         }
 
-        // Filtro por departamento
-        if ($request->filled('departamento')) {
+        // Filtro por municipio (Norte de Santander)
+        if ($request->filled('municipio')) {
             $query->whereHas('caficultor', function($q) use ($request) {
-                $q->where('departamento', $request->departamento);
+                $q->where('municipio', $request->municipio);
             });
         }
 
@@ -115,15 +115,17 @@ class CompradorController extends Controller
             ->distinct()
             ->pluck('variedad');
 
-        // Obtener departamentos únicos
-        $departamentos = \App\Models\User::whereHas('lotesCafe', function($q) {
-            $q->where('estado', 'disponible');
-        })
-        ->whereNotNull('departamento')
-        ->distinct()
-        ->pluck('departamento');
+        // Municipios cafeteros de Norte de Santander (lista fija)
+        $municipios = [
+            'Abrego', 'Bochalema', 'Cácota', 'Chinácota', 'Chitagá',
+            'Convención', 'Cucutilla', 'Durania', 'El Carmen', 'El Tarra',
+            'Gramalote', 'Hacarí', 'Herrán', 'La Playa', 'Labateca',
+            'Los Patios', 'Mutiscua', 'Ocaña', 'Pamplona', 'Pamplonita',
+            'Ragonvalia', 'San Calixto', 'Sardinata', 'Silos',
+            'Teorama', 'Tibú', 'Toledo', 'Villa del Rosario',
+        ];
 
-        return view('comprador.marketplace', compact('lotes', 'variedades', 'departamentos'));
+        return view('comprador.marketplace', compact('lotes', 'variedades', 'municipios'));
     }
 
     public function verLote($id)

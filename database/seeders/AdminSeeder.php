@@ -11,7 +11,7 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        $adminRole = Role::where('nombre', 'Admin')->first();
+        $adminRole = Role::where('nombre', 'administrador')->first();
 
         if (!$adminRole) {
             throw new \Exception('❌ El rol Admin no existe. Ejecuta primero el RoleSeeder.');

@@ -25,6 +25,7 @@ class User extends Authenticatable
         'documento',
         'estado',
         'nombre_finca',
+        'cuenta_bancaria',
         'hectareas',
         'ubicacion_gps',
         'departamento',

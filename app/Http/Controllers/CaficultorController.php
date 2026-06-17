@@ -35,13 +35,26 @@ class CaficultorController extends Controller
             ->take(6)
             ->get();
 
+        $ventasPendientes = Transaccion::where('caficultor_id', auth()->id())
+            ->where('estado', 'pendiente')
+            ->count();
+
+        $ventasRecientes = Transaccion::where('caficultor_id', auth()->id())
+            ->where('estado', 'pendiente')
+            ->with(['comprador', 'lote'])
+            ->latest()
+            ->take(3)
+            ->get();
+
         return view('caficultor.dashboard', compact(
             'totalLotes',
             'kgDisponibles',
             'kgVendidos',
             'totalVentas',
             'ingresosNetos',
-            'lotesRecientes'
+            'lotesRecientes',
+            'ventasPendientes',
+            'ventasRecientes'
         ));
     }
 
@@ -52,7 +65,11 @@ class CaficultorController extends Controller
             ->latest()
             ->paginate(12);
 
-        return view('caficultor.lotes.index', compact('lotes'));
+        $ventasPendientes = Transaccion::where('caficultor_id', auth()->id())
+            ->where('estado', 'pendiente')
+            ->count();
+
+        return view('caficultor.lotes.index', compact('lotes', 'ventasPendientes'));
     }
 
     public function crearLote()
@@ -73,11 +90,27 @@ class CaficultorController extends Controller
             'fecha_lavado'      => 'nullable|date',
             'fecha_secado'      => 'nullable|date',
             'precio_por_kg'     => 'required|numeric|min:1000',
+            'puntaje_calidad'   => 'nullable|numeric|min:0|max:100',
             'imagenes.*'        => 'nullable|image|mimes:jpeg,jpg,png|max:5120',
         ]);
 
         try {
             $codigoLote = 'LOT-' . strtoupper(Str::random(8)) . '-' . date('Ymd');
+
+            $registroTimestamp = now();
+
+            $hashPayload = json_encode([
+                'codigo_lote'  => $codigoLote,
+                'caficultor_id'=> auth()->id(),
+                'variedad'     => $validated['variedad'],
+                'peso_kg'      => $validated['peso_kg'],
+                'altura_msnm'  => $validated['altura_msnm'],
+                'fecha_cosecha'=> $validated['fecha_cosecha'],
+                'precio_por_kg'=> $validated['precio_por_kg'],
+                'es_organico'  => $request->boolean('es_organico'),
+                'comercio_justo'=> $request->boolean('comercio_justo'),
+                'timestamp'    => $registroTimestamp->toISOString(),
+            ]);
 
             $lote = LoteCafe::create([
                 'caficultor_id'            => auth()->id(),
@@ -94,10 +127,11 @@ class CaficultorController extends Controller
                 'fecha_secado'             => $request->input('fecha_secado'),
                 'es_organico'              => $request->boolean('es_organico'),
                 'comercio_justo'           => $request->boolean('comercio_justo'),
+                'puntaje_calidad'          => $request->filled('puntaje_calidad') ? $validated['puntaje_calidad'] : null,
                 'precio_por_kg'            => $validated['precio_por_kg'],
                 'estado'                   => 'disponible',
-                'hash_blockchain'          => hash('sha256', $codigoLote . time()),
-                'fecha_registro_blockchain'=> now(),
+                'hash_blockchain'          => hash('sha256', $hashPayload),
+                'fecha_registro_blockchain'=> $registroTimestamp,
                 'codigo_qr'               => 'qr-google-' . time(),
             ]);
 
@@ -144,7 +178,8 @@ class CaficultorController extends Controller
 
     public function editarLote($id)
     {
-        $lote = LoteCafe::where('caficultor_id', auth()->id())
+        $lote = LoteCafe::with('imagenes')
+            ->where('caficultor_id', auth()->id())
             ->findOrFail($id);
 
         return view('caficultor.lotes.editar', compact('lote'));
@@ -156,12 +191,50 @@ class CaficultorController extends Controller
             ->findOrFail($id);
 
         $validated = $request->validate([
-            'descripcion'  => 'nullable|string|max:1000',
-            'precio_por_kg'=> 'required|numeric|min:1000',
-            'estado'       => 'required|in:disponible,reservado,en_proceso,vendido',
+            'descripcion'        => 'nullable|string|max:1000',
+            'precio_por_kg'      => 'required|numeric|min:1000',
+            'estado'             => 'required|in:disponible,reservado,en_proceso,vendido',
+            'puntaje_calidad'    => 'nullable|numeric|min:0|max:100',
+            'fecha_despulpado'   => 'nullable|date',
+            'fecha_fermentacion' => 'nullable|date',
+            'fecha_lavado'       => 'nullable|date',
+            'fecha_secado'       => 'nullable|date',
+            'nuevas_imagenes.*'  => 'nullable|image|mimes:jpeg,jpg,png|max:5120',
         ]);
 
+        $validated['puntaje_calidad'] = $request->filled('puntaje_calidad') ? $validated['puntaje_calidad'] : null;
+
         $lote->update($validated);
+
+        // Eliminar imágenes marcadas
+        if ($request->filled('eliminar_imagenes')) {
+            $idsEliminar = array_filter($request->input('eliminar_imagenes', []), 'is_numeric');
+            $imagenesEliminar = $lote->imagenes()->whereIn('id', $idsEliminar)->get();
+            foreach ($imagenesEliminar as $img) {
+                Storage::disk('public')->delete($img->ruta_imagen);
+                $img->delete();
+            }
+        }
+
+        // Agregar nuevas imágenes
+        if ($request->hasFile('nuevas_imagenes')) {
+            $tipos = $request->input('tipos_nuevas_imagenes', []);
+            $ordenBase = $lote->imagenes()->max('orden') ?? 0;
+
+            foreach ($request->file('nuevas_imagenes') as $index => $imagen) {
+                try {
+                    $path = $imagen->store('lotes/' . $lote->id, 'public');
+                    ImagenLote::create([
+                        'lote_id'     => $lote->id,
+                        'ruta_imagen' => $path,
+                        'tipo'        => $tipos[$index] ?? 'general',
+                        'orden'       => $ordenBase + $index + 1,
+                    ]);
+                } catch (\Exception $e) {
+                    \Log::error('Error guardando imagen en edición: ' . $e->getMessage());
+                }
+            }
+        }
 
         return redirect()->route('caficultor.lotes.ver', $lote->id)
             ->with('success', 'Lote actualizado exitosamente.');
@@ -171,6 +244,11 @@ class CaficultorController extends Controller
     {
         $lote = LoteCafe::where('caficultor_id', auth()->id())
             ->findOrFail($id);
+
+        if ($lote->transacciones()->exists()) {
+            return redirect()->route('caficultor.lotes.ver', $lote->id)
+                ->with('error', 'Este lote no se puede eliminar porque tiene compras registradas. El historial de ventas es permanente.');
+        }
 
         foreach ($lote->imagenes as $imagen) {
             Storage::disk('public')->delete($imagen->ruta_imagen);
@@ -182,7 +260,6 @@ class CaficultorController extends Controller
 
         $lote->delete();
 
-        // ✅ Redirige al dashboard (misma ruta que usa el original)
         return redirect()->route('caficultor.dashboard')
             ->with('success', 'Lote eliminado correctamente.');
     }

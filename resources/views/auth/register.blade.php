@@ -7,15 +7,15 @@
 @php
 $config = [
     'caficultor' => [
-        'color'     => '#15803d',
-        'colorH'    => '#0f5c2e',
-        'colorSoft' => '#f0fdf4',
-        'colorText' => '#166534',
+        'color'     => '#92400e',
+        'colorH'    => '#6b2f06',
+        'colorSoft' => '#fffbf5',
+        'colorText' => '#6b2f06',
         'icon'      => '🌱',
         'label'     => 'Productor',
-        'badgeBg'   => '#dcfce7',
-        'badgeText' => '#14532d',
-        'ring'      => '#86efac',
+        'badgeBg'   => '#faeeda',
+        'badgeText' => '#92400e',
+        'ring'      => '#fde68a',
         'title'     => 'Únete como Caficultor',
         'subtitle'  => 'Registra tu finca y comienza a vender directamente sin intermediarios.',
         'left_h'    => 'Conecta tu finca con el mundo',
@@ -548,6 +548,72 @@ body {
             </div>
           </div>
         </div>
+
+        {{-- SECCIÓN ESPECÍFICA POR ROL --}}
+        @if($role === 'caficultor')
+        <div class="form-section">
+          <div class="section-title">
+            <div class="section-icon" style="background:{{ $c['badgeBg'] }};color:{{ $c['badgeText'] }};">🌿</div>
+            Datos de tu finca
+          </div>
+          <div class="fields-grid">
+            <div class="field">
+              <label class="field-label" for="nombre_finca">
+                <span>🏡</span> Nombre de la finca <span style="color:#ef4444">*</span>
+              </label>
+              <div class="field-wrap">
+                <input type="text" id="nombre_finca" name="nombre_finca"
+                       value="{{ old('nombre_finca') }}"
+                       class="field-input reg-input" placeholder="Finca El Paraíso"
+                       required>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="cuenta_bancaria">
+                <span>🏦</span> Cuenta bancaria <span style="color:#ef4444">*</span>
+              </label>
+              <div class="field-wrap">
+                <input type="text" id="cuenta_bancaria" name="cuenta_bancaria"
+                       value="{{ old('cuenta_bancaria') }}"
+                       class="field-input reg-input" placeholder="Banco · No. cuenta"
+                       required>
+              </div>
+            </div>
+          </div>
+        </div>
+        @endif
+
+        @if($role === 'comprador')
+        <div class="form-section">
+          <div class="section-title">
+            <div class="section-icon" style="background:{{ $c['badgeBg'] }};color:{{ $c['badgeText'] }};">🏢</div>
+            Datos de tu empresa <span style="font-size:0.75rem;font-weight:500;color:#9a7a5e;text-transform:none;letter-spacing:0;">(opcional)</span>
+          </div>
+          <div class="fields-grid">
+            <div class="field">
+              <label class="field-label" for="nombre_empresa">
+                <span>🏢</span> Nombre de la empresa
+              </label>
+              <div class="field-wrap">
+                <input type="text" id="nombre_empresa" name="nombre_empresa"
+                       value="{{ old('nombre_empresa') }}"
+                       class="field-input reg-input" placeholder="Mi Empresa S.A.S">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="nit">
+                <span>🔢</span> NIT de la empresa
+              </label>
+              <div class="field-wrap">
+                <input type="text" id="nit" name="nit"
+                       value="{{ old('nit') }}"
+                       class="field-input reg-input" placeholder="900.123.456-7">
+              </div>
+            </div>
+          </div>
+          <p style="font-size:0.75rem;color:#b8967a;margin-top:0.5rem;">Si eres persona natural, puedes dejar estos campos en blanco.</p>
+        </div>
+        @endif
 
         {{-- SECCIÓN 3: Seguridad --}}
         <div class="form-section">

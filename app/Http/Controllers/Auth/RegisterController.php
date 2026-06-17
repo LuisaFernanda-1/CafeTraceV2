@@ -26,26 +26,50 @@ class RegisterController extends Controller
      */
     public function register(Request $request)
     {
-        $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|min:8|confirmed',
-            'telefono' => 'required|string|max:20',
+        $rules = [
+            'name'      => 'required|string|max:255',
+            'email'     => 'required|string|email|max:255|unique:users',
+            'password'  => 'required|string|min:8|confirmed',
+            'telefono'  => 'required|string|max:20',
             'documento' => 'required|string|unique:users',
-            'role' => 'required|in:caficultor,comprador',
-        ]);
+            'role'      => 'required|in:caficultor,comprador',
+        ];
+
+        if ($request->role === 'caficultor') {
+            $rules['nombre_finca']   = 'required|string|max:255';
+            $rules['cuenta_bancaria'] = 'required|string|max:255';
+        }
+
+        if ($request->role === 'comprador') {
+            $rules['nombre_empresa'] = 'nullable|string|max:255';
+            $rules['nit']            = 'nullable|string|max:50';
+        }
+
+        $validated = $request->validate($rules);
 
         $roleMap = ['caficultor' => 2, 'comprador' => 3];
 
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'password' => Hash::make($validated['password']),
-            'telefono' => $validated['telefono'],
+        $data = [
+            'name'      => $validated['name'],
+            'email'     => $validated['email'],
+            'password'  => Hash::make($validated['password']),
+            'telefono'  => $validated['telefono'],
             'documento' => $validated['documento'],
-            'role_id' => $roleMap[$validated['role']],
-            'estado' => 'pendiente',
-        ]);
+            'role_id'   => $roleMap[$validated['role']],
+            'estado'    => 'pendiente',
+        ];
+
+        if ($validated['role'] === 'caficultor') {
+            $data['nombre_finca']    = $validated['nombre_finca'];
+            $data['cuenta_bancaria'] = $validated['cuenta_bancaria'];
+        }
+
+        if ($validated['role'] === 'comprador') {
+            $data['nombre_empresa'] = $validated['nombre_empresa'] ?? null;
+            $data['nit']            = $validated['nit'] ?? null;
+        }
+
+        User::create($data);
 
         return redirect()->route('login.form', ['role' => $validated['role']])
             ->with('success', 'Registro exitoso. Tu cuenta está pendiente de aprobación por un administrador.');

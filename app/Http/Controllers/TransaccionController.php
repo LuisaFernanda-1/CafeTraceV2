@@ -19,35 +19,33 @@ class TransaccionController extends Controller
 
         $lote = LoteCafe::findOrFail($loteId);
 
-        // Verificar que haya suficiente disponibilidad
         if ($request->cantidad_kg > $lote->peso_disponible) {
             return back()->with('error', 'No hay suficiente disponibilidad. Solo quedan ' . $lote->peso_disponible . ' kg.');
         }
 
-        // Verificar si ya existe en el carrito
         $itemCarrito = Carrito::where('comprador_id', auth()->id())
             ->where('lote_id', $loteId)
             ->first();
 
         if ($itemCarrito) {
-            // Actualizar cantidad
-            $nuevaCantidad = $itemCarrito->cantidad_kg + $request->cantidad_kg;
-            
-            if ($nuevaCantidad > $lote->peso_disponible) {
-                return back()->with('error', 'No puedes agregar más. Total solicitado excede disponibilidad.');
-            }
-
-            $itemCarrito->update(['cantidad_kg' => $nuevaCantidad]);
-            return back()->with('success', 'Cantidad actualizada en el carrito');
+            $itemCarrito->update(['cantidad_kg' => $itemCarrito->cantidad_kg + $request->cantidad_kg]);
+            $mensaje = 'Cantidad actualizada en el carrito';
         } else {
-            // Crear nuevo item
             Carrito::create([
                 'comprador_id' => auth()->id(),
-                'lote_id' => $loteId,
-                'cantidad_kg' => $request->cantidad_kg,
+                'lote_id'      => $loteId,
+                'cantidad_kg'  => $request->cantidad_kg,
             ]);
-            return back()->with('success', 'Lote agregado al carrito');
+            $mensaje = 'Lote agregado al carrito';
         }
+
+        $lote->decrement('peso_disponible', $request->cantidad_kg);
+        $lote->refresh();
+        if ($lote->peso_disponible <= 0) {
+            $lote->update(['estado' => 'vendido']);
+        }
+
+        return back()->with('success', $mensaje);
     }
 
     // Ver carrito
@@ -67,7 +65,15 @@ class TransaccionController extends Controller
     // Eliminar del carrito
     public function eliminarDelCarrito($id)
     {
-        $item = Carrito::where('comprador_id', auth()->id())->findOrFail($id);
+        $item = Carrito::where('comprador_id', auth()->id())->with('lote')->findOrFail($id);
+
+        $lote = $item->lote;
+        $lote->increment('peso_disponible', $item->cantidad_kg);
+
+        if ($lote->estado === 'vendido') {
+            $lote->update(['estado' => 'disponible']);
+        }
+
         $item->delete();
 
         return back()->with('success', 'Producto eliminado del carrito');
@@ -80,13 +86,28 @@ class TransaccionController extends Controller
             'cantidad_kg' => 'required|numeric|min:1',
         ]);
 
-        $item = Carrito::where('comprador_id', auth()->id())->findOrFail($id);
+        $item = Carrito::where('comprador_id', auth()->id())->with('lote')->findOrFail($id);
+        $lote = $item->lote;
+        $diff = $request->cantidad_kg - $item->cantidad_kg;
 
-        if ($request->cantidad_kg > $item->lote->peso_disponible) {
-            return back()->with('error', 'No hay suficiente disponibilidad');
+        if ($diff > 0 && $diff > $lote->peso_disponible) {
+            return back()->with('error', 'No hay suficiente disponibilidad. Solo quedan ' . $lote->peso_disponible . ' kg adicionales.');
         }
 
         $item->update(['cantidad_kg' => $request->cantidad_kg]);
+
+        if ($diff > 0) {
+            $lote->decrement('peso_disponible', $diff);
+            $lote->refresh();
+            if ($lote->peso_disponible <= 0) {
+                $lote->update(['estado' => 'vendido']);
+            }
+        } elseif ($diff < 0) {
+            $lote->increment('peso_disponible', abs($diff));
+            if ($lote->estado === 'vendido') {
+                $lote->update(['estado' => 'disponible']);
+            }
+        }
 
         return back()->with('success', 'Cantidad actualizada');
     }
@@ -115,9 +136,28 @@ class TransaccionController extends Controller
         $request->validate([
             'metodo_pago'     => 'required|in:nequi,bancolombia,davivienda,pse,efectivo',
             'referencia_pago' => 'required|string|max:100',
-            'comprobante'     => 'required|file|mimes:jpg,jpeg,png,pdf|max:5120',
+            'comprobante'     => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:5120',
             'notas'           => 'nullable|string|max:500',
+            'telefono'        => 'required|string|max:20',
+            'documento'       => 'required|string|max:30',
+            'direccion'       => 'required|string|max:255',
+            'departamento'    => 'nullable|string|max:100',
+            'municipio'       => 'nullable|string|max:100',
+            'nombre_empresa'  => 'nullable|string|max:150',
+            'nit'             => 'nullable|string|max:30',
         ]);
+
+        // Actualizar datos del comprador si venían vacíos
+        $buyer = auth()->user();
+        $buyer->fill(array_filter([
+            'telefono'       => $buyer->telefono    ?: $request->telefono,
+            'documento'      => $buyer->documento   ?: $request->documento,
+            'direccion'      => $buyer->direccion   ?: $request->direccion,
+            'departamento'   => $buyer->departamento ?: $request->departamento,
+            'municipio'      => $buyer->municipio   ?: $request->municipio,
+            'nombre_empresa' => $buyer->nombre_empresa ?: $request->nombre_empresa,
+            'nit'            => $buyer->nit         ?: $request->nit,
+        ]))->save();
 
         DB::beginTransaction();
 
@@ -132,20 +172,15 @@ class TransaccionController extends Controller
 
             $transacciones = [];
 
-            // Guardar comprobante una sola vez (aplica a todas las transacciones del carrito)
-            $comprobantePath = $request->file('comprobante')->store('comprobantes', 'public');
+            // Guardar comprobante si fue subido (es opcional)
+            $comprobantePath = $request->hasFile('comprobante')
+                ? $request->file('comprobante')->store('comprobantes', 'public')
+                : null;
 
             foreach ($items as $item) {
-                // Verificar disponibilidad
-                if ($item->cantidad_kg > $item->lote->peso_disponible) {
-                    DB::rollBack();
-                    return back()->with('error', 'No hay suficiente disponibilidad para ' . $item->lote->codigo_lote);
-                }
-
                 $precioTotal = $item->cantidad_kg * $item->lote->precio_por_kg;
                 $comision = Transaccion::calcularComision($precioTotal);
 
-                // Crear transacción
                 $transaccion = Transaccion::create([
                     'codigo_transaccion' => Transaccion::generarCodigo(),
                     'comprador_id'       => auth()->id(),
@@ -164,23 +199,18 @@ class TransaccionController extends Controller
                     'fecha_confirmacion' => now(),
                 ]);
 
-                // Actualizar peso disponible del lote
-                $item->lote->decrement('peso_disponible', $item->cantidad_kg);
-
-                // Si el peso disponible llega a 0, cambiar estado a vendido
-                if ($item->lote->peso_disponible <= 0) {
-                    $item->lote->update(['estado' => 'vendido']);
-                }
-
                 $transacciones[] = $transaccion;
 
-                // Eliminar del carrito
+                // El peso_disponible ya fue descontado al agregar al carrito
                 $item->delete();
             }
 
             DB::commit();
 
-            return redirect()->route('comprador.mis-compras')->with('success', 'Compra realizada exitosamente');
+            $ids = collect($transacciones)->pluck('id')->implode(',');
+            return redirect()->route('comprador.mis-compras')
+                ->with('success', '¡Compra realizada! Descarga tu comprobante desde cada transacción.')
+                ->with('nuevas_transacciones', $ids);
 
         } catch (\Exception $e) {
             DB::rollBack();
@@ -217,6 +247,40 @@ class TransaccionController extends Controller
         $transaccion->save();
 
         return back()->with('success', 'Estado actualizado correctamente.');
+    }
+
+    // Descargar comprobante de compra (PDF)
+    public function descargarComprobante($id)
+    {
+        $transaccion = Transaccion::where('comprador_id', auth()->id())
+            ->with(['lote', 'caficultor', 'comprador'])
+            ->findOrFail($id);
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('comprador.comprobante-pdf', compact('transaccion'));
+        $pdf->setPaper('A4', 'portrait');
+
+        return $pdf->download('Comprobante-' . $transaccion->codigo_transaccion . '.pdf');
+    }
+
+    // Calificar una compra completada (comprador)
+    public function calificar(Request $request, $id)
+    {
+        $transaccion = Transaccion::where('comprador_id', auth()->id())
+            ->where('estado', 'completada')
+            ->whereNull('calificacion')
+            ->findOrFail($id);
+
+        $request->validate([
+            'calificacion'           => 'required|integer|min:1|max:5',
+            'comentario_calificacion' => 'nullable|string|max:500',
+        ]);
+
+        $transaccion->update([
+            'calificacion'           => $request->calificacion,
+            'comentario_calificacion' => $request->comentario_calificacion,
+        ]);
+
+        return back()->with('success', 'Gracias por tu calificacion. Tu opinion ayuda a otros compradores.');
     }
 
     // Historial de ventas del caficultor

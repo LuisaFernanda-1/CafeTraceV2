@@ -98,11 +98,15 @@ class AdminController extends Controller
         return view('admin.lotes', compact('lotes'));
     }
 
-    public function transacciones()
+    public function transacciones(Request $request)
     {
-        $transacciones = Transaccion::with(['comprador', 'caficultor', 'lote'])
-            ->orderBy('created_at', 'desc')
-            ->paginate(20);
+        $query = Transaccion::with(['comprador', 'caficultor', 'lote']);
+
+        if ($request->filled('estado')) {
+            $query->where('estado', $request->estado);
+        }
+
+        $transacciones = $query->orderBy('created_at', 'desc')->paginate(20)->withQueryString();
 
         $stats = [
             'total'      => Transaccion::count(),
@@ -129,23 +133,36 @@ class AdminController extends Controller
         return back()->with('success', 'Estado actualizado correctamente.');
     }
 
-    public function eliminarLote($id)
-{
-    $lote = LoteCafe::withTrashed()->findOrFail($id);
-    
-    // Eliminar imágenes físicas del storage
-    foreach ($lote->imagenes as $imagen) {
-        $rutaCompleta = storage_path('app/public/' . $imagen->ruta_imagen);
-        if (file_exists($rutaCompleta)) {
-            unlink($rutaCompleta);
-        }
-        // Eliminar registro de la imagen de la base de datos
-        $imagen->delete();
-    }
-    
-    // Forzar eliminación permanente (no soft delete)
-    $lote->forceDelete();
+    public function descargarComprobante($id)
+    {
+        $transaccion = Transaccion::with(['lote', 'caficultor', 'comprador'])
+            ->findOrFail($id);
 
-    return redirect()->back()->with('success', 'Lote eliminado permanentemente');
-}
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('comprador.comprobante-pdf', compact('transaccion'));
+        $pdf->setPaper('A4', 'portrait');
+
+        return $pdf->download('Comprobante-' . $transaccion->codigo_transaccion . '.pdf');
+    }
+
+    public function eliminarLote($id)
+    {
+        $lote = LoteCafe::withTrashed()->findOrFail($id);
+
+        if ($lote->transacciones()->exists()) {
+            return redirect()->back()
+                ->with('error', 'El lote "' . $lote->codigo_lote . '" no se puede eliminar porque tiene compras registradas. El historial de transacciones es permanente.');
+        }
+
+        foreach ($lote->imagenes as $imagen) {
+            $rutaCompleta = storage_path('app/public/' . $imagen->ruta_imagen);
+            if (file_exists($rutaCompleta)) {
+                unlink($rutaCompleta);
+            }
+            $imagen->delete();
+        }
+
+        $lote->forceDelete();
+
+        return redirect()->back()->with('success', 'Lote eliminado permanentemente.');
+    }
 }

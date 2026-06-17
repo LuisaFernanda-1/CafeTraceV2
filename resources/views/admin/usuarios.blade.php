@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Gestión de Usuarios - Admin')
 
@@ -14,28 +14,28 @@
 .dash{background:var(--cafe-50);min-height:100vh;display:grid;grid-template-rows:auto 1fr}
 
 /* NAV */
-.nav{background:var(--cafe-800);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid rgba(255,255,255,0.08)}
-.nav-brand{display:flex;align-items:center;gap:12px}
-.nav-logo{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nav{background:#1e0e05;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px;box-shadow:0 1px 0 rgba(255,255,255,0.05),0 2px 12px rgba(0,0,0,0.3)}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .nav-logo img{width:100%;height:100%;object-fit:cover}
-.nav-name{font-size:15px;font-weight:500;color:#fff}
-.nav-sub{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:1.5px;text-transform:uppercase}
-.nav-links{display:flex;gap:4px}
-.nav-link{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:8px;font-size:13px;color:rgba(255,255,255,0.65);transition:background 0.15s;text-decoration:none}
-.nav-link:hover{background:rgba(255,255,255,0.08);color:#fff}
-.nav-link.active{background:rgba(255,255,255,0.12);color:#fff}
+.nav-name{font-size:15px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.nav-sub{font-size:9.5px;color:rgba(255,255,255,0.4);letter-spacing:1.8px;text-transform:uppercase;font-weight:500}
+.nav-links{display:flex;gap:2px}
+.nav-link{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;font-size:13px;color:rgba(255,255,255,0.6);transition:all 0.15s;text-decoration:none;font-weight:500}
+.nav-link:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.9)}
+.nav-link.active{background:rgba(212,167,90,0.15);color:#f59e0b}
 .nav-right{display:flex;align-items:center;gap:10px}
-.nav-avatar{width:32px;height:32px;border-radius:50%;background:var(--cafe-600);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff}
-.nav-username{font-size:13px;color:rgba(255,255,255,0.75)}
-.btn-logout{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.65);font-size:12px;cursor:pointer;transition:all 0.15s}
-.btn-logout:hover{background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.35)}
+.nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cafe-600),var(--cafe-800));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;border:2px solid rgba(245,158,11,0.2)}
+.nav-username{font-size:13px;color:rgba(255,255,255,0.7);font-weight:500}
+.btn-logout{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:rgba(255,255,255,0.5);font-size:12px;cursor:pointer;transition:all 0.15s;font-family:inherit}
+.btn-logout:hover{background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.3)}
 
 /* MOBILE NAV */
-.mobile-nav{display:none;background:var(--cafe-800);border-top:1px solid rgba(255,255,255,0.08);padding:10px 20px}
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:#1e0e05;border-top:1px solid rgba(255,255,255,0.08);padding:8px 0 max(8px,env(safe-area-inset-bottom));z-index:200}
 .mobile-nav-inner{display:flex;justify-content:space-around}
-.mobile-link{display:flex;flex-direction:column;align-items:center;gap:4px;color:rgba(255,255,255,0.6);font-size:11px;text-decoration:none}
-.mobile-link i{font-size:20px}
-.mobile-link.active{color:#fde68a}
+.mobile-link{display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,0.45);font-size:10.5px;text-decoration:none;padding:4px 10px;transition:color 0.15s;font-weight:500}
+.mobile-link i{font-size:19px}
+.mobile-link.active{color:#f59e0b}
 
 /* MAIN */
 .main{padding:28px}
@@ -161,6 +161,7 @@ td{padding:14px 20px;vertical-align:middle}
       <div style="display:flex;align-items:center;gap:8px">
         <div class="nav-avatar">{{ substr(auth()->user()->name, 0, 1) }}</div>
         <span class="nav-username">{{ auth()->user()->name }}</span>
+    <a href="{{ route('perfil') }}" title="Mi perfil" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);text-decoration:none;font-size:13px;flex-shrink:0;" onmouseover="this.style.background='rgba(255,255,255,0.08)';this.style.color='#fff'" onmouseout="this.style.background='';this.style.color='rgba(255,255,255,0.6)'"><i class="fas fa-user-cog"></i></a>
       </div>
       <form method="POST" action="{{ route('logout') }}">
         @csrf
@@ -308,39 +309,47 @@ td{padding:14px 20px;vertical-align:middle}
                   <td>
                     <div class="actions-cell">
                       @if($usuario->estado == 'pendiente')
-                        <form method="POST" action="{{ route('admin.usuarios.aprobar', $usuario->id) }}" style="display:inline">
+                        <form method="POST" action="{{ route('admin.usuarios.aprobar', $usuario->id) }}" style="display:inline"
+                              data-confirm="¿Deseas aprobar la cuenta de {{ $usuario->name }}? Tendrá acceso completo a la plataforma."
+                              data-confirm-title="Aprobar usuario"
+                              data-confirm-type="success"
+                              data-confirm-btn="Sí, aprobar">
                           @csrf
-                          <button type="submit" class="btn-action btn-approve"
-                                  title="Aprobar"
-                                  onclick="return confirm('¿Aprobar a {{ $usuario->name }}?')">
+                          <button type="submit" class="btn-action btn-approve" title="Aprobar">
                             <i class="fas fa-check"></i>
                           </button>
                         </form>
-                        <form method="POST" action="{{ route('admin.usuarios.rechazar', $usuario->id) }}" style="display:inline">
+                        <form method="POST" action="{{ route('admin.usuarios.rechazar', $usuario->id) }}" style="display:inline"
+                              data-confirm="¿Deseas rechazar la cuenta de {{ $usuario->name }}? El usuario no podrá acceder a la plataforma."
+                              data-confirm-title="Rechazar usuario"
+                              data-confirm-type="danger"
+                              data-confirm-btn="Sí, rechazar">
                           @csrf
-                          <button type="submit" class="btn-action btn-reject"
-                                  title="Rechazar"
-                                  onclick="return confirm('¿Rechazar a {{ $usuario->name }}?')">
+                          <button type="submit" class="btn-action btn-reject" title="Rechazar">
                             <i class="fas fa-times"></i>
                           </button>
                         </form>
 
                       @elseif($usuario->estado == 'activo')
-                        <form method="POST" action="{{ route('admin.usuarios.rechazar', $usuario->id) }}" style="display:inline">
+                        <form method="POST" action="{{ route('admin.usuarios.rechazar', $usuario->id) }}" style="display:inline"
+                              data-confirm="¿Deseas desactivar la cuenta de {{ $usuario->name }}? No podrá iniciar sesión."
+                              data-confirm-title="Desactivar usuario"
+                              data-confirm-type="warning"
+                              data-confirm-btn="Sí, desactivar">
                           @csrf
-                          <button type="submit" class="btn-action btn-disable"
-                                  title="Desactivar"
-                                  onclick="return confirm('¿Desactivar a {{ $usuario->name }}?')">
+                          <button type="submit" class="btn-action btn-disable" title="Desactivar">
                             <i class="fas fa-ban"></i>
                           </button>
                         </form>
 
                       @else
-                        <form method="POST" action="{{ route('admin.usuarios.aprobar', $usuario->id) }}" style="display:inline">
+                        <form method="POST" action="{{ route('admin.usuarios.aprobar', $usuario->id) }}" style="display:inline"
+                              data-confirm="¿Deseas activar la cuenta de {{ $usuario->name }}?"
+                              data-confirm-title="Activar usuario"
+                              data-confirm-type="success"
+                              data-confirm-btn="Sí, activar">
                           @csrf
-                          <button type="submit" class="btn-action btn-approve"
-                                  title="Activar"
-                                  onclick="return confirm('¿Activar a {{ $usuario->name }}?')">
+                          <button type="submit" class="btn-action btn-approve" title="Activar">
                             <i class="fas fa-check-circle"></i>
                           </button>
                         </form>

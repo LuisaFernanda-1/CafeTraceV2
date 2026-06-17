@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Transacciones - Admin')
 
@@ -15,22 +15,22 @@
 .dash{background:var(--cafe-50);min-height:100vh;display:grid;grid-template-rows:auto 1fr}
 
 /* NAV */
-.nav{background:var(--cafe-800);padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:1px solid rgba(255,255,255,0.08)}
-.nav-brand{display:flex;align-items:center;gap:12px}
-.nav-logo{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nav{background:#1e0e05;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px;box-shadow:0 1px 0 rgba(255,255,255,0.05),0 2px 12px rgba(0,0,0,0.3)}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nav-logo{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
 .nav-logo img{width:100%;height:100%;object-fit:cover}
-.nav-name{font-size:15px;font-weight:500;color:#fff}
-.nav-sub{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:1.5px;text-transform:uppercase}
-.nav-links{display:flex;gap:4px}
-.nav-link{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:8px;font-size:13px;color:rgba(255,255,255,0.65);transition:background 0.15s;text-decoration:none}
-.nav-link:hover{background:rgba(255,255,255,0.08);color:#fff}
-.nav-link.active{background:rgba(255,255,255,0.12);color:#fff}
+.nav-name{font-size:15px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.nav-sub{font-size:9.5px;color:rgba(255,255,255,0.4);letter-spacing:1.8px;text-transform:uppercase;font-weight:500}
+.nav-links{display:flex;gap:2px}
+.nav-link{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;font-size:13px;color:rgba(255,255,255,0.6);transition:all 0.15s;text-decoration:none;font-weight:500}
+.nav-link:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.9)}
+.nav-link.active{background:rgba(212,167,90,0.15);color:#f59e0b}
 .nav-right{display:flex;align-items:center;gap:10px}
 .nav-user{display:flex;align-items:center;gap:8px}
-.nav-avatar{width:32px;height:32px;border-radius:50%;background:var(--cafe-600);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff}
-.nav-username{font-size:13px;color:rgba(255,255,255,0.75)}
-.btn-logout{display:flex;align-items:center;gap:6px;padding:7px 13px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.65);font-size:12px;cursor:pointer;transition:all 0.15s;font-family:inherit}
-.btn-logout:hover{background:rgba(255,255,255,0.08);color:#fff}
+.nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--cafe-600),var(--cafe-800));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;border:2px solid rgba(245,158,11,0.2)}
+.nav-username{font-size:13px;color:rgba(255,255,255,0.7);font-weight:500}
+.btn-logout{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:rgba(255,255,255,0.5);font-size:12px;cursor:pointer;transition:all 0.15s;font-family:inherit}
+.btn-logout:hover{background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.3)}
 
 /* MAIN */
 .main{padding:28px}
@@ -40,6 +40,18 @@
 
 /* ALERT */
 .alert-success{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+
+/* FILTROS */
+.filters{background:#fff;border:0.5px solid var(--border);border-radius:12px;padding:14px 20px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter-label{font-size:12px;color:#9a7a5e;margin-right:4px}
+.filter-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:8px;font-size:12px;font-weight:500;text-decoration:none;border:0.5px solid var(--border);background:#fff;color:#9a7a5e;transition:all 0.15s}
+.filter-btn:hover{background:var(--cream);color:var(--cafe-800)}
+.filter-btn.active-all{background:var(--cafe-800);color:#fff;border-color:var(--cafe-800)}
+.filter-btn.active-pendiente{background:#faeeda;color:#854f0b;border-color:#e4c08a}
+.filter-btn.active-confirmada{background:#e6f1fb;color:#185fa5;border-color:#b8d9f5}
+.filter-btn.active-en_proceso{background:#eeedfe;color:#534ab7;border-color:#cbc6f7}
+.filter-btn.active-completada{background:#eaf3de;color:#3b6d11;border-color:#b3d47f}
+.filter-btn.active-cancelada{background:#fcebeb;color:#a32d2d;border-color:#f5b8b8}
 
 /* STATS */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
@@ -89,6 +101,8 @@
 .comprobante-meta span{color:#166534}
 .btn-ver-comprobante{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:#16a34a;color:#fff;border-radius:8px;font-size:12px;font-weight:500;text-decoration:none;transition:background 0.15s}
 .btn-ver-comprobante:hover{background:#15803d}
+.btn-dl-comprobante{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;background:var(--cafe-700);color:#fde68a;border-radius:8px;font-size:12px;font-weight:500;text-decoration:none;transition:background 0.15s}
+.btn-dl-comprobante:hover{background:var(--cafe-900)}
 .sin-comprobante{margin-top:14px;padding:12px 14px;background:#fef2f2;border-radius:10px;border:1px solid #fecaca;font-size:12px;color:#991b1b;display:flex;align-items:center;gap:7px}
 
 /* ACCIONES */
@@ -127,6 +141,7 @@
     <div class="nav-user">
       <div class="nav-avatar">{{ substr(auth()->user()->name, 0, 1) }}</div>
       <span class="nav-username">{{ auth()->user()->name }}</span>
+    <a href="{{ route('perfil') }}" title="Mi perfil" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);text-decoration:none;font-size:13px;flex-shrink:0;" onmouseover="this.style.background='rgba(255,255,255,0.08)';this.style.color='#fff'" onmouseout="this.style.background='';this.style.color='rgba(255,255,255,0.6)'"><i class="fas fa-user-cog"></i></a>
     </div>
     <form method="POST" action="{{ route('logout') }}">@csrf
       <button type="submit" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Salir</button>
@@ -142,6 +157,35 @@
       <div class="page-title">Transacciones</div>
       <div class="page-sub">{{ $stats['total'] }} transacciones registradas · {{ $stats['pendientes'] }} pendientes de verificar</div>
     </div>
+  </div>
+
+  {{-- FILTROS --}}
+  <div class="filters">
+    <span class="filter-label">Filtrar por:</span>
+    <a href="{{ route('admin.transacciones') }}"
+       class="filter-btn {{ !request('estado') ? 'active-all' : '' }}">
+      <i class="fas fa-list"></i> Todos
+    </a>
+    <a href="{{ route('admin.transacciones', ['estado' => 'pendiente']) }}"
+       class="filter-btn {{ request('estado') == 'pendiente' ? 'active-pendiente' : '' }}">
+      <i class="fas fa-clock"></i> Pendientes
+    </a>
+    <a href="{{ route('admin.transacciones', ['estado' => 'confirmada']) }}"
+       class="filter-btn {{ request('estado') == 'confirmada' ? 'active-confirmada' : '' }}">
+      <i class="fas fa-check"></i> Confirmadas
+    </a>
+    <a href="{{ route('admin.transacciones', ['estado' => 'en_proceso']) }}"
+       class="filter-btn {{ request('estado') == 'en_proceso' ? 'active-en_proceso' : '' }}">
+      <i class="fas fa-box"></i> En proceso
+    </a>
+    <a href="{{ route('admin.transacciones', ['estado' => 'completada']) }}"
+       class="filter-btn {{ request('estado') == 'completada' ? 'active-completada' : '' }}">
+      <i class="fas fa-check-double"></i> Completadas
+    </a>
+    <a href="{{ route('admin.transacciones', ['estado' => 'cancelada']) }}"
+       class="filter-btn {{ request('estado') == 'cancelada' ? 'active-cancelada' : '' }}">
+      <i class="fas fa-times-circle"></i> Canceladas
+    </a>
   </div>
 
   {{-- STATS --}}
@@ -189,8 +233,8 @@
         </div>
         <div class="tx-box">
           <div class="tx-box-title"><i class="fas fa-box"></i> Lote</div>
-          <div class="tx-box-name">{{ $tx->lote->variedad }}</div>
-          <div class="tx-box-sub">{{ $tx->lote->codigo_lote }} · {{ number_format($tx->cantidad_kg, 2) }} kg</div>
+          <div class="tx-box-name">{{ optional($tx->lote)->variedad ?? 'Lote eliminado' }}</div>
+          <div class="tx-box-sub">{{ optional($tx->lote)->codigo_lote ?? '—' }} · {{ number_format($tx->cantidad_kg, 2) }} kg</div>
         </div>
       </div>
 
@@ -215,9 +259,14 @@
             </div>
           </div>
         </div>
-        <a href="{{ asset('storage/'.$tx->comprobante_pago) }}" target="_blank" class="btn-ver-comprobante">
-          <i class="fas fa-eye"></i> Ver comprobante
-        </a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a href="{{ asset('storage/'.$tx->comprobante_pago) }}" target="_blank" class="btn-ver-comprobante">
+            <i class="fas fa-eye"></i> Ver recibo
+          </a>
+          <a href="{{ route('admin.transacciones.comprobante', $tx->id) }}" class="btn-dl-comprobante">
+            <i class="fas fa-file-pdf"></i> Comprobante PDF
+          </a>
+        </div>
       </div>
       @else
       <div class="sin-comprobante">
@@ -244,7 +293,11 @@
           </form>
         @endif
         <form method="POST" action="{{ route('admin.transacciones.estado', $tx->id) }}">@csrf @method('PUT')
-          <button name="estado" value="cancelada" class="btn-estado btn-cancelar" onclick="return confirm('¿Cancelar esta transacción?')">
+          <button name="estado" value="cancelada" class="btn-estado btn-cancelar"
+                  data-confirm="¿Cancelar esta transacción? Esta acción no puede revertirse fácilmente."
+                  data-confirm-title="Cancelar transacción"
+                  data-confirm-type="warning"
+                  data-confirm-btn="Sí, cancelar">
             <i class="fas fa-times"></i> Cancelar
           </button>
         </form>
@@ -257,8 +310,8 @@
   @else
     <div class="empty">
       <i class="fas fa-receipt"></i>
-      <div class="empty-title">No hay transacciones aún</div>
-      <div class="empty-sub">Las compras realizadas en la plataforma aparecerán aquí</div>
+      <div class="empty-title">{{ request('estado') ? 'No hay transacciones con ese estado' : 'No hay transacciones aún' }}</div>
+      <div class="empty-sub">{{ request('estado') ? 'Prueba con otro filtro' : 'Las compras realizadas en la plataforma aparecerán aquí' }}</div>
     </div>
   @endif
 </div>

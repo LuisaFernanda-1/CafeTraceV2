@@ -151,35 +151,43 @@
   <div class="panel-overlay" onclick="accesibilidad.togglePanel()"></div>
   <div class="panel-sidebar">
 
+    {{-- Header --}}
     <div class="panel-header">
       <div class="panel-header-info">
         <div class="panel-header-icon">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true">
             <circle cx="12" cy="4" r="2"/>
-            <path d="M10.5 8.5C9.67 8.5 9 9.17 9 10v5.5H6.5a1.5 1.5 0 000 3h4A1.5 1.5 0 0012 17v-4h1.5l1.8 2.7a1.5 1.5 0 002.5-1.6L15.9 11A1.5 1.5 0 0014.5 10H12v-.5c0-.28-.1-.53-.26-.73L10.5 8.5z"/>
+            <path d="M19 9.5h-5V8h-4v1.5H5a1 1 0 000 2h1.09A7 7 0 0012 19a7 7 0 005.91-7.5H19a1 1 0 000-2zM12 17a5 5 0 01-4.9-5.5h9.8A5 5 0 0112 17z"/>
           </svg>
         </div>
         <div>
           <h3>Accesibilidad</h3>
-          <p class="panel-header-sub">Personaliza tu experiencia</p>
+          <p class="panel-header-sub">Personaliza tu experiencia de lectura</p>
         </div>
       </div>
       <button onclick="accesibilidad.togglePanel()" class="panel-close" aria-label="Cerrar panel">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
           <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
         </svg>
       </button>
     </div>
 
+    {{-- Body --}}
     <div class="panel-body">
 
+      {{-- Tamaño de texto --}}
       <div class="panel-option">
-        <label>
-          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
-            <path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/>
-          </svg>
-          Tamaño de texto
-        </label>
+        <div class="opt-info">
+          <div class="opt-icon oi-brown">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+              <path d="M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="opt-title">Tamaño de texto</div>
+            <div class="opt-desc">Ajusta el tamaño de las letras de la página</div>
+          </div>
+        </div>
         <div class="size-control">
           <button onclick="accesibilidad.texto(-1)" aria-label="Reducir texto">
             <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M19 13H5v-2h14v2z"/></svg>
@@ -191,56 +199,82 @@
         </div>
       </div>
 
-      <div class="panel-option">
-        <label for="darkBtn">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
-            <path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/>
-          </svg>
-          Modo oscuro
-        </label>
+      {{-- Modo oscuro --}}
+      <div class="panel-option panel-row">
+        <div class="opt-info">
+          <div class="opt-icon oi-slate">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+              <path d="M12 3a6 6 0 009 9 9 9 0 11-9-9z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="opt-title">Modo oscuro</div>
+            <div class="opt-desc">Reduce el brillo y la fatiga visual</div>
+          </div>
+        </div>
         <button id="darkBtn" onclick="accesibilidad.darkMode()" class="toggle-btn" aria-pressed="false">Activar</button>
       </div>
 
-      <div class="panel-option">
-        <label for="contrastBtn">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86z"/>
-          </svg>
-          Alto contraste
-        </label>
+      {{-- Alto contraste --}}
+      <div class="panel-option panel-row">
+        <div class="opt-info">
+          <div class="opt-icon oi-purple">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="opt-title">Alto contraste</div>
+            <div class="opt-desc">Mejora la legibilidad con mayor contraste</div>
+          </div>
+        </div>
         <button id="contrastBtn" onclick="accesibilidad.contrastMode()" class="toggle-btn" aria-pressed="false">Activar</button>
       </div>
 
-      <div class="panel-option">
-        <label for="dyslexiaBtn">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
-            <path d="M18 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zm-1 16H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V8h10v2z"/>
-          </svg>
-          Fuente para dislexia
-        </label>
+      {{-- Fuente dislexia --}}
+      <div class="panel-option panel-row">
+        <div class="opt-info">
+          <div class="opt-icon oi-teal">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+              <path d="M18 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zm-1 16H7v-2h10v2zm0-4H7v-2h10v2zm0-4H7V8h10v2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="opt-title">Fuente para dislexia</div>
+            <div class="opt-desc">Evita confundir letras similares (b/d/p/q)</div>
+          </div>
+        </div>
         <button id="dyslexiaBtn" onclick="accesibilidad.dyslexiaMode()" class="toggle-btn" aria-pressed="false">Activar</button>
-        <small>Evita confundir letras similares como b/d/p/q</small>
       </div>
 
+      {{-- Leer en voz alta --}}
       <div class="panel-option">
-        <label for="voiceBtn">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
-            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 7.97v8.05A4.5 4.5 0 0016.5 12zm2.5 0c0 2.77-1.19 5.27-3 7.03l1.42 1.42A11.94 11.94 0 0021 12c0-3.31-1.34-6.3-3.5-8.46L16.08 4.96C17.88 6.72 19 9.22 19 12z"/>
-          </svg>
-          Leer en voz alta
-        </label>
-        <button id="voiceBtn" onclick="accesibilidad.voiceMode()" class="toggle-btn" aria-pressed="false">Activar</button>
-        <small id="voice-status" aria-live="polite"></small>
+        <div class="panel-row">
+          <div class="opt-info">
+            <div class="opt-icon oi-green">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true">
+                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 7.97v8.05A4.5 4.5 0 0016.5 12zm2.5 0c0 2.77-1.19 5.27-3 7.03l1.42 1.42A11.94 11.94 0 0021 12c0-3.31-1.34-6.3-3.5-8.46L16.08 4.96C17.88 6.72 19 9.22 19 12z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="opt-title">Leer en voz alta</div>
+              <div class="opt-desc">Narra el contenido principal de la página</div>
+            </div>
+          </div>
+          <button id="voiceBtn" onclick="accesibilidad.voiceMode()" class="toggle-btn" aria-pressed="false">Activar</button>
+        </div>
+        <p id="voice-status" class="voice-status" aria-live="polite"></p>
       </div>
 
     </div>
 
+    {{-- Footer --}}
     <div class="panel-footer">
       <button onclick="accesibilidad.resetAll()" class="reset-btn">
         <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true">
           <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
         </svg>
-        Restablecer todo
+        Restablecer configuración
       </button>
     </div>
 
@@ -712,7 +746,7 @@ body.contrast .check { color: #00ff00 !important; }
   position: fixed;
   bottom: clamp(16px, 4vw, 28px);
   right:  clamp(16px, 4vw, 28px);
-  background: linear-gradient(135deg, #b45309 0%, #fbbf24 100%);
+  background: linear-gradient(135deg, #3b1a08 0%, #92400e 100%);
   color: #fff;
   border: none;
   padding: 12px 20px 12px 15px;
@@ -722,7 +756,7 @@ body.contrast .check { color: #00ff00 !important; }
   font-weight: 600;
   font-size: 0.88rem;
   letter-spacing: 0.3px;
-  box-shadow: 0 4px 22px rgba(180,83,9,0.45);
+  box-shadow: 0 4px 22px rgba(59,26,8,0.45);
   z-index: 200;
   transition: transform 0.22s, box-shadow 0.22s;
   white-space: nowrap;
@@ -735,7 +769,7 @@ body.contrast .check { color: #00ff00 !important; }
   position: absolute;
   inset: -5px;
   border-radius: 60px;
-  border: 2px solid rgba(251,191,36,0.55);
+  border: 2px solid rgba(146,64,14,0.5);
   animation: fabRing 2.6s ease-out infinite;
   pointer-events: none;
 }
@@ -748,10 +782,10 @@ body.contrast .check { color: #00ff00 !important; }
 .fab-label { text-shadow: 0 1px 2px rgba(0,0,0,0.15); }
 .fab:hover {
   transform: translateY(-3px);
-  box-shadow: 0 10px 32px rgba(180,83,9,0.55);
+  box-shadow: 0 10px 32px rgba(59,26,8,0.55);
 }
 .fab:active { transform: scale(0.96); }
-body.contrast .fab { background: #ff6600; color: #000; border: 2px solid #fff; }
+body.contrast .fab { background: #3b1a08; color: #fff; border: 2px solid #fde68a; }
 body.contrast .fab::before { display: none; }
 
 /* ===========================
@@ -769,69 +803,86 @@ body.contrast .fab::before { display: none; }
 .panel-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0,0,0,0.45);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(15,6,2,0.55);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
+
 .panel-sidebar {
   position: relative;
-  width: min(370px, 100vw);
+  width: min(380px, 100vw);
   height: 100%;
-  background: var(--surface);
+  background: #faf6f0;
   display: flex;
   flex-direction: column;
-  animation: slideIn 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  animation: slideIn 0.28s cubic-bezier(0.32, 0.72, 0, 1);
   overflow: hidden;
-  box-shadow: -6px 0 40px rgba(0,0,0,0.2);
+  box-shadow: -8px 0 50px rgba(0,0,0,0.25);
 }
 @keyframes slideIn {
   from { transform: translateX(100%); }
   to   { transform: translateX(0); }
 }
 
-/* — Header — */
+/* ── Header ── */
 .panel-header {
-  background: linear-gradient(135deg, #b45309 0%, #fbbf24 100%);
-  padding: 1.4rem 1.5rem;
+  background: linear-gradient(150deg, #1e0e05 0%, #6b2f06 60%, #92400e 100%);
+  padding: 1.5rem 1.4rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+.panel-header::before {
+  content: '';
+  position: absolute;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  top: -110px; right: -60px;
+  pointer-events: none;
 }
 .panel-header-info {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
+  position: relative;
+  z-index: 1;
 }
 .panel-header-icon {
-  background: rgba(255,255,255,0.22);
-  border-radius: 12px;
-  width: 42px;
-  height: 42px;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  width: 46px; height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  color: #fff;
 }
 .panel-header h3 {
   color: #fff;
-  font-size: 1.02rem;
-  font-weight: 700;
-  margin: 0 0 2px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin: 0 0 3px;
+  letter-spacing: -0.2px;
 }
 .panel-header-sub {
-  color: rgba(255,255,255,0.78);
-  font-size: 0.7rem;
+  color: rgba(255,255,255,0.65);
+  font-size: 0.72rem;
   margin: 0;
   font-weight: 500;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.2px;
 }
 .panel-close {
-  background: rgba(255,255,255,0.2);
-  border: none;
+  position: relative;
+  z-index: 1;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
   color: #fff;
-  width: 34px;
-  height: 34px;
+  width: 36px; height: 36px;
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -840,148 +891,200 @@ body.contrast .fab::before { display: none; }
   transition: background 0.2s;
   flex-shrink: 0;
 }
-.panel-close:hover { background: rgba(255,255,255,0.38); }
+.panel-close:hover { background: rgba(255,255,255,0.3); }
 
-/* — Body — */
+/* ── Body ── */
 .panel-body {
   flex: 1;
-  padding: 1rem 1.1rem;
+  padding: 1.1rem;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.6rem;
 }
+
+/* ── Option cards ── */
 .panel-option {
-  background: var(--bg2);
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
+  background: #fff;
+  border: 1.5px solid #ede8e0;
+  border-radius: 16px;
   padding: 1rem 1.1rem;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .panel-option:hover {
-  border-color: #fbbf24;
-  box-shadow: 0 2px 10px rgba(180,83,9,0.08);
-}
-.panel-option label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-weight: 700;
-  font-size: 0.87rem;
-  color: var(--text);
-  margin-bottom: 10px;
-  cursor: default;
-}
-.panel-option label svg { color: var(--text3); flex-shrink: 0; }
-.panel-option small {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.69rem;
-  color: var(--text3);
-  line-height: 1.5;
+  border-color: #c47c3a;
+  box-shadow: 0 3px 14px rgba(107,47,6,0.09);
 }
 
-/* — Size control — */
+/* Row layout: icon+text left, toggle right */
+.panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* Icon + text group */
+.opt-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.panel-row .opt-info { margin-bottom: 0; }
+
+.opt-icon {
+  width: 38px; height: 38px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.oi-brown { background: #faeeda; color: #92400e; }
+.oi-slate { background: #e8edf5; color: #3d4f6b; }
+.oi-purple { background: #eeedfe; color: #534ab7; }
+.oi-teal { background: #ccfbf1; color: #0f6e56; }
+.oi-green { background: #dcfce7; color: #166534; }
+
+.opt-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #2d1b0e;
+  margin-bottom: 2px;
+}
+.opt-desc {
+  font-size: 0.72rem;
+  color: #9a7a5e;
+  line-height: 1.45;
+}
+
+/* Voice status */
+.voice-status {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.72rem;
+  color: #166534;
+  font-weight: 500;
+  min-height: 0.9rem;
+}
+.voice-status:empty { display: none; }
+
+/* ── Size control ── */
 .size-control {
   display: flex;
   align-items: stretch;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
+  background: #faf6f0;
+  border: 1.5px solid #ede8e0;
+  border-radius: 12px;
   overflow: hidden;
+  margin-top: 4px;
 }
 .size-control button {
-  padding: 9px 16px;
+  padding: 10px 18px;
   border: none;
   background: transparent;
-  color: var(--text);
+  color: #7c5a3c;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: background 0.15s;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
-.size-control button:hover { background: var(--bg2); }
+.size-control button:hover { background: #f0e8dc; color: #3b1a08; }
 .size-control span {
   flex: 1;
   text-align: center;
-  font-weight: 700;
-  font-size: 0.85rem;
-  color: var(--text);
-  border-left: 1.5px solid var(--border);
-  border-right: 1.5px solid var(--border);
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: #2d1b0e;
+  border-left: 1.5px solid #ede8e0;
+  border-right: 1.5px solid #ede8e0;
   display: flex;
   align-items: center;
   justify-content: center;
+  letter-spacing: 0.3px;
 }
 
-/* — Toggle buttons — */
+/* ── Toggle pill buttons ── */
 .toggle-btn {
-  width: 100%;
-  padding: 10px 14px;
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
+  padding: 8px 20px;
+  background: #f5ede0;
+  border: 1.5px solid #e0ccb4;
+  border-radius: 20px;
   cursor: pointer;
-  font-weight: 600;
-  font-size: 0.85rem;
-  color: var(--text2);
-  transition: all 0.22s;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #7c5a3c;
+  transition: all 0.2s;
   text-align: center;
   letter-spacing: 0.2px;
   font-family: inherit;
+  white-space: nowrap;
+  min-width: 86px;
+  flex-shrink: 0;
 }
 .toggle-btn.active {
-  background: linear-gradient(135deg, #b45309, #fbbf24);
+  background: linear-gradient(135deg, #3b1a08, #92400e);
   color: #fff;
   border-color: transparent;
-  box-shadow: 0 3px 12px rgba(180,83,9,0.35);
+  box-shadow: 0 3px 14px rgba(59,26,8,0.35);
 }
 .toggle-btn:hover:not(.active) {
-  border-color: #fbbf24;
-  color: var(--text);
+  background: #ffe0c0;
+  border-color: #c47c3a;
+  color: #4a2508;
 }
 
-/* — Contrast overrides — */
+/* ── Footer ── */
+.panel-footer {
+  padding: 1rem 1.1rem;
+  border-top: 1px solid #ede8e0;
+  background: #fff;
+  flex-shrink: 0;
+}
+.reset-btn {
+  width: 100%;
+  padding: 11px;
+  background: transparent;
+  border: 1.5px solid #ede8e0;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #9a7a5e;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+}
+.reset-btn:hover {
+  background: #faf0e6;
+  color: #3b1a08;
+  border-color: #c47c3a;
+}
+
+/* ── Alto contraste overrides ── */
 body.contrast .panel-sidebar  { background: #000; border-left: 2px solid #fff; }
 body.contrast .panel-option   { background: #111; border-color: #555; }
 body.contrast .panel-option:hover { border-color: #fff; box-shadow: none; }
-body.contrast .panel-option label { color: #fff; cursor: default; }
-body.contrast .panel-option label svg { color: #ffff00; }
-body.contrast .panel-option small { color: #00ffff; }
+body.contrast .opt-title      { color: #fff; }
+body.contrast .opt-desc       { color: #aaa; }
+body.contrast .opt-icon       { background: #222; color: #fff; }
 body.contrast .size-control   { background: #000; border-color: #fff; }
 body.contrast .size-control button { color: #fff; }
 body.contrast .size-control button:hover { background: #222; }
 body.contrast .size-control span { color: #ffff00; border-color: #fff; }
 body.contrast .toggle-btn     { background: #000; color: #fff; border: 2px solid #fff; }
 body.contrast .toggle-btn.active { background: #00cc00; color: #000; border-color: #fff; box-shadow: none; }
-body.contrast .toggle-btn:hover:not(.active) { border-color: #fff; color: #fff; }
-
-/* — Footer — */
-.panel-footer {
-  padding: 1rem 1.1rem;
-  border-top: 1px solid var(--border);
-  flex-shrink: 0;
-}
-.reset-btn {
-  width: 100%;
-  padding: 10px;
-  background: transparent;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  cursor: pointer;
-  color: var(--text3);
-  font-size: 0.85rem;
-  font-weight: 600;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  font-family: inherit;
-}
-.reset-btn:hover { background: var(--bg2); color: var(--text); border-color: var(--text3); }
-body.contrast .reset-btn { background: #000; color: #fff; border-color: #fff; }
+body.contrast .toggle-btn:hover:not(.active) { background: #222; border-color: #fff; }
+body.contrast .panel-footer   { background: #000; border-color: #555; }
+body.contrast .reset-btn      { background: #000; color: #fff; border-color: #fff; }
+body.contrast .reset-btn:hover { background: #222; }
 
 /* ===========================
    RESPONSIVE
@@ -1013,6 +1116,30 @@ const accesibilidad = {
   voiceActive: false,
   utterance: null,
 
+  _save() {
+    sessionStorage.setItem('a11y', JSON.stringify({
+      textSize: this.textSize,
+      dark: this.darkActive,
+      contrast: this.contrastActive,
+      dyslexia: this.dyslexiaActive,
+    }));
+  },
+
+  _restore() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('a11y') || 'null');
+      if (!saved) return;
+      if (saved.textSize && saved.textSize !== 100) {
+        this.textSize = saved.textSize;
+        document.documentElement.style.fontSize = this.textSize + '%';
+        document.getElementById('textSizeValue').innerText = this.textSize + '%';
+      }
+      if (saved.dark)     this.darkMode();
+      if (saved.contrast) this.contrastMode();
+      if (saved.dyslexia) this.dyslexiaMode();
+    } catch(e) {}
+  },
+
   togglePanel() {
     const p = document.getElementById('accesibilidadPanel');
     const open = p.classList.toggle('open');
@@ -1026,6 +1153,7 @@ const accesibilidad = {
     this.textSize = Math.min(150, Math.max(80, this.textSize + delta * 10));
     document.documentElement.style.fontSize = this.textSize + '%';
     document.getElementById('textSizeValue').innerText = this.textSize + '%';
+    this._save();
   },
 
   _setBtn(id, active) {
@@ -1036,7 +1164,6 @@ const accesibilidad = {
   },
 
   darkMode() {
-    // Si contraste está activo, apagarlo primero
     if (this.contrastActive) {
       this.contrastActive = false;
       document.body.classList.remove('contrast');
@@ -1045,10 +1172,10 @@ const accesibilidad = {
     this.darkActive = !this.darkActive;
     document.body.classList.toggle('dark', this.darkActive);
     this._setBtn('darkBtn', this.darkActive);
+    this._save();
   },
 
   contrastMode() {
-    // Si modo oscuro está activo, apagarlo primero
     if (this.darkActive) {
       this.darkActive = false;
       document.body.classList.remove('dark');
@@ -1057,12 +1184,14 @@ const accesibilidad = {
     this.contrastActive = !this.contrastActive;
     document.body.classList.toggle('contrast', this.contrastActive);
     this._setBtn('contrastBtn', this.contrastActive);
+    this._save();
   },
 
   dyslexiaMode() {
     this.dyslexiaActive = !this.dyslexiaActive;
     document.body.classList.toggle('dyslexia', this.dyslexiaActive);
     this._setBtn('dyslexiaBtn', this.dyslexiaActive);
+    this._save();
   },
 
   voiceMode() {
@@ -1074,7 +1203,6 @@ const accesibilidad = {
       this._setBtn('voiceBtn', false);
       if (status) status.innerText = '';
     } else {
-      // Leer solo contenido principal, no el panel
       const contenido = document.querySelector('.hero').innerText
         + ' ' + document.querySelector('.cards-wrapper').innerText;
       this.utterance = new SpeechSynthesisUtterance(contenido);
@@ -1109,10 +1237,12 @@ const accesibilidad = {
     if (this.contrastActive) this.contrastMode();
     if (this.dyslexiaActive) this.dyslexiaMode();
     if (this.voiceActive)    this.voiceMode();
+    sessionStorage.removeItem('a11y');
   }
 };
 
-// Cerrar panel con Escape
+document.addEventListener('DOMContentLoaded', () => accesibilidad._restore());
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && document.getElementById('accesibilidadPanel').classList.contains('open')) {
     accesibilidad.togglePanel();

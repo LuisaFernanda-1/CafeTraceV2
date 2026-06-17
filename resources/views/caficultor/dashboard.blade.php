@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'Dashboard Caficultor')
 
@@ -6,150 +6,174 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --g900:#0d2e0a;--g800:#1a4a14;--g700:#246019;--g600:#2d7a1f;
-  --g500:#3d9e2a;--g400:#5ab83a;--g300:#8dd468;--g100:#e8f5e0;--g50:#f4fbee;
-  --amber:#c47c0a;--amber-bg:#fef3d6;
-  --cream:#fafaf7;--white:#ffffff;--border:#e4e8df;
-  --text:#1a2416;--muted:#5a6e52;--hint:#9aac8e;
+  --c50:#fffbf5;--c100:#fef3c7;--c200:#fde68a;--c300:#f59e0b;
+  --c400:#d97706;--c500:#b45309;--c600:#92400e;--c700:#6b2f06;
+  --c800:#3b1a08;--c900:#2d1b0e;--c950:#1e0e05;
+  --bg:#faf6f0;--surface:#fff;--border:#ede8e0;--border2:#e0d6cc;
+  --txt:#2d1b0e;--muted:#7c5a3c;--hint:#b8967a;
 }
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--cream);color:var(--text)}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt)}
 
-/* NAV */
-.nav{background:var(--g800);height:60px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.07)}
-.nav-brand{display:flex;align-items:center;gap:11px}
-.nav-logo{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.1);overflow:hidden;display:flex;align-items:center;justify-content:center}
+/* ── NAV ── */
+.nav{background:var(--c950);height:62px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 0 rgba(255,255,255,0.05),0 2px 14px rgba(0,0,0,0.35)}
+.nav-brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.nav-logo{width:36px;height:36px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);overflow:hidden;flex-shrink:0}
 .nav-logo img{width:100%;height:100%;object-fit:cover}
-.nav-name{font-size:15px;font-weight:500;color:#fff}
-.nav-sub{font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:1.5px;text-transform:uppercase}
-.nav-links{display:flex;gap:3px}
-.nav-link{display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:8px;font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;transition:all 0.15s}
-.nav-link:hover{background:rgba(255,255,255,0.07);color:#fff}
-.nav-link.active{background:rgba(141,212,104,0.15);color:var(--g300)}
-.nav-link i{font-size:15px}
-.nav-right{display:flex;align-items:center;gap:9px}
-.nav-avatar{width:32px;height:32px;border-radius:50%;background:var(--g600);border:1.5px solid rgba(141,212,104,0.3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff}
-.nav-username{font-size:13px;color:rgba(255,255,255,0.65)}
-.nav-cta{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;background:var(--g400);color:#fff;font-size:13px;font-weight:500;text-decoration:none;transition:all 0.15s}
-.nav-cta:hover{background:var(--g500);transform:translateY(-1px)}
-.nav-cta i{font-size:14px}
-.btn-logout{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:rgba(255,255,255,0.55);font-size:12px;cursor:pointer;transition:all 0.15s;font-family:inherit}
-.btn-logout:hover{background:rgba(255,255,255,0.07);color:#fff}
+.nav-name{font-size:15px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.nav-sub{font-size:9.5px;color:rgba(255,255,255,0.4);letter-spacing:1.8px;text-transform:uppercase;font-weight:500}
+.nav-links{display:flex;gap:2px}
+.nav-link{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;font-size:13px;color:rgba(255,255,255,0.6);text-decoration:none;transition:all 0.15s;font-weight:500}
+.nav-link:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.9)}
+.nav-link.active{background:rgba(245,158,11,0.15);color:var(--c300)}
+.nav-link i{font-size:14px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--c600),var(--c800));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;border:2px solid rgba(245,158,11,0.2)}
+.nav-username{font-size:13px;color:rgba(255,255,255,0.7);font-weight:500}
+.nav-cta{display:flex;align-items:center;gap:7px;padding:8px 16px;border-radius:9px;background:linear-gradient(135deg,var(--c600),var(--c500));color:#fff;font-size:13px;font-weight:600;text-decoration:none;transition:all 0.15s;border:1px solid rgba(255,255,255,0.1)}
+.nav-cta:hover{background:linear-gradient(135deg,var(--c700),var(--c600));transform:translateY(-1px)}
+.btn-logout{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:rgba(255,255,255,0.55);font-size:12px;cursor:pointer;transition:all 0.15s;font-family:inherit;font-weight:500}
+.btn-logout:hover{background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.3)}
 
-/* MOBILE NAV */
-.mobile-nav{display:none;background:var(--g800);border-top:1px solid rgba(255,255,255,0.07);padding:10px 20px}
+/* ── MOBILE NAV ── */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--c950);border-top:1px solid rgba(255,255,255,0.08);padding:8px 0 max(8px,env(safe-area-inset-bottom));z-index:200}
 .mobile-nav-inner{display:flex;justify-content:space-around}
-.mobile-link{display:flex;flex-direction:column;align-items:center;gap:4px;color:rgba(255,255,255,0.5);font-size:11px;text-decoration:none}
-.mobile-link i{font-size:20px}
-.mobile-link.active{color:var(--g300)}
+.mobile-link{display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,255,255,0.45);font-size:10.5px;text-decoration:none;padding:4px 10px;border-radius:8px;transition:color 0.15s;font-weight:500}
+.mobile-link i{font-size:19px}
+.mobile-link.active{color:var(--c300)}
 
-/* BANNER */
-.banner{background:var(--g700);padding:20px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;border-bottom:1px solid rgba(255,255,255,0.06)}
-.banner-greeting{font-size:19px;font-weight:500;color:#fff;margin-bottom:2px}
-.banner-greeting span{color:var(--g300)}
+/* ── BANNER ── */
+.banner{background:linear-gradient(135deg,var(--c950) 0%,var(--c800) 40%,var(--c700) 80%,var(--c600) 100%);padding:26px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;position:relative;overflow:hidden;border-bottom:1px solid rgba(255,255,255,0.05)}
+.banner::before{content:'';position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,0.04);top:-200px;right:-60px;pointer-events:none}
+.banner::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.03);bottom:-100px;left:120px;pointer-events:none}
+.banner-left{position:relative;z-index:1}
+.banner-greeting{font-size:20px;font-weight:800;color:#fff;margin-bottom:4px;letter-spacing:-0.3px}
+.banner-greeting span{color:var(--c200)}
 .banner-sub{font-size:13px;color:rgba(255,255,255,0.5)}
-.banner-btn{display:flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;background:var(--g300);color:var(--g900);font-size:13px;font-weight:500;text-decoration:none;transition:all 0.15s;flex-shrink:0}
-.banner-btn:hover{background:#a8e07a;transform:translateY(-1px)}
-.banner-btn i{font-size:15px}
+.banner-btn{position:relative;z-index:1;display:flex;align-items:center;gap:9px;padding:11px 22px;border-radius:12px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);color:#fff;font-size:13px;font-weight:700;text-decoration:none;transition:all 0.2s;flex-shrink:0;backdrop-filter:blur(6px)}
+.banner-btn i{font-size:14px}
+.banner-btn:hover{background:rgba(255,255,255,0.2);border-color:rgba(255,255,255,0.35);transform:translateY(-1px)}
 
-/* ALERT */
-.alert-success{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;padding:12px 16px;border-radius:10px;font-size:13px;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+/* ── MAIN ── */
+.main{padding:24px}
+.alert-success{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;padding:12px 16px;border-radius:12px;font-size:13px;margin-bottom:22px;display:flex;align-items:center;gap:9px}
 
-/* MAIN */
-.main{padding:24px 28px}
-
-/* STATS */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
-.stat{background:var(--white);border:0.5px solid var(--border);border-radius:12px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;transition:box-shadow 0.2s,transform 0.2s;position:relative;overflow:hidden}
+.stat:hover{box-shadow:0 8px 32px rgba(45,27,14,0.12);transform:translateY(-2px)}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:16px 16px 0 0}
+.stat:nth-child(1)::before{background:linear-gradient(90deg,var(--c700),var(--c400))}
+.stat:nth-child(2)::before{background:linear-gradient(90deg,var(--c800),var(--c500))}
+.stat:nth-child(3)::before{background:linear-gradient(90deg,var(--c600),var(--c300))}
+.stat:nth-child(4)::before{background:linear-gradient(90deg,var(--c900),var(--c600))}
 .stat-top{display:flex;align-items:flex-start;justify-content:space-between}
-.stat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
-.stat-icon i{font-size:19px}
-.stat-icon.green{background:var(--g100);color:var(--g600)}
-.stat-icon.purple{background:#eeedfe;color:#534ab7}
-.stat-icon.amber{background:var(--amber-bg);color:var(--amber)}
-.stat-icon.teal{background:#e0f5f0;color:#0f6e56}
-.stat-val{font-size:26px;font-weight:500;color:var(--text);line-height:1}
-.stat-label{font-size:12px;color:var(--muted);margin-top:2px}
+.stat-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stat-icon i{font-size:20px}
+.si-1{background:#faeeda;color:var(--c600)}
+.si-2{background:#f5e8d8;color:var(--c700)}
+.si-3{background:#fef3c7;color:var(--c500)}
+.si-4{background:#f0e0cc;color:var(--c800)}
+.stat-num{font-size:30px;font-weight:800;color:var(--txt);line-height:1;letter-spacing:-0.8px}
+.stat-label{font-size:12px;color:var(--muted);margin-top:3px;font-weight:600}
 
-/* SECTION HEADER */
-.section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.section-title{font-size:15px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:8px}
-.section-title i{font-size:17px;color:var(--g500)}
-.section-link{font-size:12px;color:var(--g600);display:flex;align-items:center;gap:4px;text-decoration:none}
-.section-link:hover{color:var(--g700)}
+/* ── SECTION HEADER ── */
+.section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.section-title{font-size:16px;font-weight:800;color:var(--txt);display:flex;align-items:center;gap:10px;letter-spacing:-0.2px}
+.section-title i{font-size:17px;color:var(--c500)}
+.section-link{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--c500);text-decoration:none;font-weight:700;padding:6px 14px;border-radius:8px;border:1px solid var(--border);transition:all 0.15s;background:var(--surface)}
+.section-link:hover{background:var(--c50);border-color:var(--c200);color:var(--c700)}
+.section-link i{font-size:11px}
 
-/* LOTES GRID */
-.lotes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
-.lote-card{background:var(--white);border:0.5px solid var(--border);border-radius:14px;overflow:hidden;transition:all 0.18s}
-.lote-card:hover{box-shadow:0 6px 24px rgba(0,0,0,0.07);transform:translateY(-2px)}
+/* ── LOTES GRID ── */
+.lotes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:26px}
+.lote-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:all 0.22s;display:flex;flex-direction:column}
+.lote-card:hover{box-shadow:0 12px 40px rgba(45,27,14,0.14);transform:translateY(-4px);border-color:var(--c200)}
 
-/* IMG */
-.lote-img{height:140px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g700),var(--g900));display:flex;align-items:center;justify-content:center}
-.lote-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
-.lote-img-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
-.lote-img-ph i{font-size:40px;color:rgba(255,255,255,0.18)}
-.badge-estado{position:absolute;top:9px;right:9px;font-size:10px;font-weight:500;padding:3px 9px;border-radius:20px}
-.est-disponible{background:rgba(10,50,5,0.82);color:#8dd468}
-.est-vendido{background:rgba(40,20,5,0.82);color:#f5c08a}
-.est-reservado{background:rgba(70,55,5,0.82);color:#f5d878}
-.est-en_proceso{background:rgba(10,30,70,0.82);color:#b5d4f4}
-.badge-organico{position:absolute;top:9px;left:9px;background:rgba(10,50,5,0.82);color:#8dd468;font-size:10px;padding:3px 9px;border-radius:20px;display:flex;align-items:center;gap:4px}
-.badge-organico i{font-size:10px}
+/* Imagen del lote */
+.lote-img{height:160px;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c800) 0%,var(--c700) 50%,var(--c500) 100%);flex-shrink:0}
+.lote-img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform 0.35s}
+.lote-card:hover .lote-img img{transform:scale(1.06)}
+.lote-img-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
+.lote-img-ph i{font-size:44px;color:rgba(255,255,255,0.12)}
+.lote-img-ph span{font-size:10px;color:rgba(255,255,255,0.25);font-weight:600;letter-spacing:1px;text-transform:uppercase}
 
-/* CARD BODY */
-.lote-body{padding:14px 16px}
-.lote-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
-.lote-code{font-size:10px;color:var(--hint);text-transform:uppercase;letter-spacing:0.8px}
-.lote-score{font-size:11px;color:var(--amber);display:flex;align-items:center;gap:3px}
-.lote-score i{font-size:10px}
-.lote-variedad{font-size:14px;font-weight:500;color:var(--text);margin-bottom:10px}
-.lote-details{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;border-bottom:0.5px solid var(--border);margin-bottom:12px}
-.lote-detail{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
-.lote-detail i{font-size:12px;color:var(--g400);width:13px;text-align:center}
-.lote-footer{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:12px}
-.price-lbl{font-size:10px;color:var(--hint)}
-.price-val{font-size:20px;font-weight:500;color:var(--g600)}
-.price-unit{font-size:10px;color:var(--hint)}
-.lote-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.btn-act{display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 4px;border-radius:8px;font-size:11px;font-weight:500;text-decoration:none;border:none;cursor:pointer;transition:background 0.15s;font-family:inherit}
+/* Badges sobre la imagen */
+.badge-estado{position:absolute;top:11px;right:11px;font-size:10px;font-weight:700;padding:4px 11px;border-radius:20px;backdrop-filter:blur(6px);letter-spacing:0.3px}
+.est-disponible{background:rgba(30,14,5,0.75);color:#fde68a;border:1px solid rgba(253,230,138,0.3)}
+.est-vendido{background:rgba(30,14,5,0.75);color:#fca5a5;border:1px solid rgba(252,165,165,0.3)}
+.est-reservado{background:rgba(30,14,5,0.75);color:#fed7aa;border:1px solid rgba(254,215,170,0.3)}
+.est-en_proceso{background:rgba(30,14,5,0.75);color:#bae6fd;border:1px solid rgba(186,230,253,0.3)}
+.badge-organico{position:absolute;top:11px;left:11px;background:rgba(30,14,5,0.75);color:#fde68a;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;display:flex;align-items:center;gap:4px;backdrop-filter:blur(6px);border:1px solid rgba(253,230,138,0.25)}
+
+/* Degradado inferior de la imagen */
+.lote-img::after{content:'';position:absolute;bottom:0;left:0;right:0;height:50px;background:linear-gradient(to top,rgba(30,14,5,0.5),transparent);pointer-events:none}
+
+/* Cuerpo de la tarjeta */
+.lote-body{padding:16px;display:flex;flex-direction:column;flex:1}
+.lote-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.lote-code{font-size:10px;color:var(--hint);text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.lote-score{font-size:11px;color:var(--c400);display:flex;align-items:center;gap:3px;font-weight:700}
+.lote-variedad{font-size:15px;font-weight:800;color:var(--txt);margin-bottom:12px;line-height:1.3;letter-spacing:-0.2px}
+
+.lote-details{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:12px}
+.lote-detail{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:500}
+.lote-detail i{font-size:12px;color:var(--c500);width:14px;text-align:center;flex-shrink:0}
+
+/* Precio y acciones */
+.lote-price-row{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.price-lbl{font-size:10px;color:var(--hint);font-weight:700;text-transform:uppercase;letter-spacing:0.6px;margin-bottom:2px}
+.price-val{font-size:22px;font-weight:800;color:var(--c600);line-height:1;letter-spacing:-0.5px}
+.price-unit{font-size:10px;color:var(--hint);font-weight:700;margin-left:1px}
+
+.lote-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:auto}
+.btn-act{display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 4px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:all 0.18s;font-family:inherit;letter-spacing:0.1px}
 .btn-act i{font-size:12px}
-.btn-qr{background:#f4f0e8;color:#5a4020}
-.btn-qr:hover{background:#ebe4d4}
-.btn-edit{background:var(--g50);color:var(--g700)}
-.btn-edit:hover{background:var(--g100)}
-.btn-see{background:var(--g700);color:#fff}
-.btn-see:hover{background:var(--g800)}
+.btn-qr{background:var(--c50);color:var(--c700);border:1.5px solid var(--border2)}
+.btn-qr:hover{background:var(--c100);border-color:var(--c300);color:var(--c700)}
+.btn-edit{background:#fef9ec;color:var(--c600);border:1.5px solid #fde68a}
+.btn-edit:hover{background:#fef3c7;border-color:var(--c300);color:var(--c700)}
+.btn-see{background:linear-gradient(135deg,var(--c700),var(--c500));color:#fff;border:none;box-shadow:0 2px 8px rgba(107,47,6,0.3)}
+.btn-see:hover{background:linear-gradient(135deg,var(--c800),var(--c600));transform:translateY(-1px);box-shadow:0 4px 14px rgba(107,47,6,0.4)}
 
-/* EMPTY */
-.empty{background:var(--white);border:0.5px solid var(--border);border-radius:14px;padding:52px 20px;text-align:center;margin-bottom:22px}
-.empty i{font-size:40px;color:var(--g300);display:block;margin-bottom:12px}
-.empty-title{font-size:16px;font-weight:500;color:var(--text);margin-bottom:5px}
-.empty-sub{font-size:13px;color:var(--muted);margin-bottom:18px}
-.btn-empty{display:inline-flex;align-items:center;gap:7px;padding:10px 20px;border-radius:10px;background:var(--g600);color:#fff;font-size:13px;font-weight:500;text-decoration:none;transition:all 0.15s}
-.btn-empty:hover{background:var(--g700);transform:translateY(-1px)}
+/* ── EMPTY STATE ── */
+.empty{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:56px 20px;text-align:center;margin-bottom:26px}
+.empty-icon{width:72px;height:72px;border-radius:50%;background:var(--c50);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;margin:0 auto 18px}
+.empty-icon i{font-size:32px;color:var(--c400)}
+.empty-title{font-size:17px;font-weight:800;color:var(--txt);margin-bottom:6px;letter-spacing:-0.2px}
+.empty-sub{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6;max-width:300px;margin-left:auto;margin-right:auto}
+.btn-empty{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;background:linear-gradient(135deg,var(--c700),var(--c500));color:#fff;font-size:13px;font-weight:700;text-decoration:none;transition:all 0.18s;box-shadow:0 3px 14px rgba(107,47,6,0.3)}
+.btn-empty:hover{background:linear-gradient(135deg,var(--c800),var(--c600));transform:translateY(-1px);box-shadow:0 6px 20px rgba(107,47,6,0.4)}
 
-/* GUIDE */
-.guide{background:var(--white);border:0.5px solid var(--border);border-radius:14px;padding:22px 24px}
-.guide-title{font-size:15px;font-weight:500;color:var(--text);display:flex;align-items:center;gap:8px;margin-bottom:18px}
-.guide-title i{font-size:17px;color:var(--amber)}
-.guide-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.guide-step{display:flex;gap:12px;align-items:flex-start}
-.step-num{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500}
-.sn1{background:var(--g100);color:var(--g700)}
-.sn2{background:#eeedfe;color:#534ab7}
-.sn3{background:var(--amber-bg);color:var(--amber)}
-.step-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:3px}
-.step-desc{font-size:12px;color:var(--muted);line-height:1.6}
+/* ── GUÍA ── */
+.guide{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;overflow:hidden;position:relative}
+.guide::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,var(--c50),var(--c100));opacity:0.6;pointer-events:none}
+.guide-title{font-size:16px;font-weight:800;color:var(--txt);display:flex;align-items:center;gap:10px;margin-bottom:22px;position:relative;z-index:1;letter-spacing:-0.2px}
+.guide-title i{font-size:17px;color:var(--c400)}
+.guide-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;position:relative;z-index:1}
+.guide-step{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:16px;transition:border-color 0.2s,box-shadow 0.2s}
+.guide-step:hover{border-color:var(--c300);box-shadow:0 4px 16px rgba(107,47,6,0.08)}
+.step-badge{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;margin-bottom:12px;flex-shrink:0}
+.sb1{background:linear-gradient(135deg,var(--c700),var(--c500));color:#fff}
+.sb2{background:linear-gradient(135deg,var(--c800),var(--c600));color:#fff}
+.sb3{background:linear-gradient(135deg,var(--c600),var(--c400));color:#fff}
+.step-title{font-size:13px;font-weight:800;color:var(--txt);margin-bottom:5px}
+.step-desc{font-size:12px;color:var(--muted);line-height:1.65}
 
-@media(max-width:900px){
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .lotes-grid{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:600px){
+@media(max-width:760px){
+  .guide-steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
   .nav-links,.nav-username,.nav-cta{display:none}
   .mobile-nav{display:block}
-  .main{padding:16px}
-  .banner{padding:16px 20px}
-  .stats{grid-template-columns:repeat(2,1fr);gap:9px}
+  .main{padding:16px;padding-bottom:80px}
+  .banner{padding:20px 16px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat-num{font-size:24px}
   .lotes-grid{grid-template-columns:1fr}
   .guide-steps{grid-template-columns:1fr}
 }
@@ -159,25 +183,26 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
 {{-- NAV --}}
 <nav class="nav">
-  <div class="nav-brand">
-    <div class="nav-logo">
-      <img src="{{ asset('images/logo-cafetrace.png') }}" alt="CaféTrace">
-    </div>
+  <a href="{{ route('caficultor.dashboard') }}" class="nav-brand">
+    <div class="nav-logo"><img src="{{ asset('images/logo-cafetrace.png') }}" alt="CaféTrace"></div>
     <div>
       <div class="nav-name">CaféTrace</div>
       <div class="nav-sub">Panel caficultor</div>
     </div>
-  </div>
+  </a>
 
   <div class="nav-links">
     <a href="{{ route('caficultor.dashboard') }}" class="nav-link active">
       <i class="fas fa-th-large"></i> Inicio
     </a>
-    <a href="{{ route('caficultor.dashboard') }}" class="nav-link">
+    <a href="{{ route('caficultor.lotes.index') }}" class="nav-link">
       <i class="fas fa-coffee"></i> Mis lotes
     </a>
-    <a href="{{ route('caficultor.mis-ventas') }}" class="nav-link">
+    <a href="{{ route('caficultor.mis-ventas') }}" class="nav-link" style="position:relative">
       <i class="fas fa-chart-bar"></i> Mis ventas
+      @if($ventasPendientes > 0)
+        <span style="position:absolute;top:-4px;right:-4px;background:#dc2626;color:#fff;font-size:9px;font-weight:800;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--c950)">{{ $ventasPendientes }}</span>
+      @endif
     </a>
   </div>
 
@@ -185,18 +210,26 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <a href="{{ route('caficultor.lotes.crear') }}" class="nav-cta">
       <i class="fas fa-plus"></i> Nuevo lote
     </a>
-    <div style="display:flex;align-items:center;gap:8px;margin-left:6px">
-      <div class="nav-avatar">{{ substr(auth()->user()->name, 0, 1) }}</div>
-      <span class="nav-username">{{ auth()->user()->name }}</span>
-    </div>
+    <div class="nav-avatar">{{ substr(auth()->user()->name, 0, 1) }}</div>
+    <span class="nav-username">{{ auth()->user()->name }}</span>
+    <a href="{{ route('perfil') }}" title="Mi perfil" style="display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);text-decoration:none;font-size:13px;flex-shrink:0;" onmouseover="this.style.background='rgba(255,255,255,0.08)';this.style.color='#fff'" onmouseout="this.style.background='';this.style.color='rgba(255,255,255,0.6)'"><i class="fas fa-user-cog"></i></a>
     <form method="POST" action="{{ route('logout') }}">
       @csrf
-      <button type="submit" class="btn-logout">
-        <i class="fas fa-sign-out-alt"></i> Salir
-      </button>
+      <button type="submit" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Salir</button>
     </form>
   </div>
 </nav>
+
+{{-- BANNER --}}
+<div class="banner">
+  <div class="banner-left">
+    <div class="banner-greeting">Bienvenido, <span>{{ auth()->user()->name }}</span></div>
+    <div class="banner-sub">Gestiona tus lotes de café y conecta con compradores</div>
+  </div>
+  <a href="{{ route('caficultor.lotes.crear') }}" class="banner-btn">
+    <i class="fas fa-plus-circle"></i> Registrar nuevo lote
+  </a>
+</div>
 
 {{-- MOBILE NAV --}}
 <div class="mobile-nav">
@@ -204,75 +237,79 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
     <a href="{{ route('caficultor.dashboard') }}" class="mobile-link active">
       <i class="fas fa-th-large"></i><span>Inicio</span>
     </a>
-    <a href="{{ route('caficultor.dashboard') }}" class="mobile-link">
+    <a href="{{ route('caficultor.lotes.index') }}" class="mobile-link">
       <i class="fas fa-coffee"></i><span>Mis lotes</span>
     </a>
-    <a href="{{ route('caficultor.mis-ventas') }}" class="mobile-link">
+    <a href="{{ route('caficultor.mis-ventas') }}" class="mobile-link" style="position:relative">
       <i class="fas fa-chart-bar"></i><span>Ventas</span>
+      @if($ventasPendientes > 0)
+        <span style="position:absolute;top:0;right:4px;background:#dc2626;color:#fff;font-size:8px;font-weight:800;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center">{{ $ventasPendientes }}</span>
+      @endif
     </a>
     <a href="{{ route('caficultor.lotes.crear') }}" class="mobile-link">
-      <i class="fas fa-plus"></i><span>Nuevo</span>
+      <i class="fas fa-plus-circle"></i><span>Nuevo</span>
     </a>
   </div>
-</div>
-
-{{-- BANNER --}}
-<div class="banner">
-  <div>
-    <div class="banner-greeting">
-      Buenos días, <span>{{ auth()->user()->name }}</span>
-    </div>
-    <div class="banner-sub">Gestiona tus lotes y conecta con compradores directamente</div>
-  </div>
-  <a href="{{ route('caficultor.lotes.crear') }}" class="banner-btn">
-    <i class="fas fa-plus"></i> Registrar nuevo lote
-  </a>
 </div>
 
 <div class="main">
 
-  {{-- ALERT --}}
   @if(session('success'))
-    <div class="alert-success">
-      <i class="fas fa-check-circle"></i> {{ session('success') }}
+    <div class="alert-success"><i class="fas fa-check-circle"></i> {{ session('success') }}</div>
+  @endif
+
+  {{-- NOTIFICACIÓN DE VENTAS PENDIENTES --}}
+  @if($ventasPendientes > 0)
+  <div style="background:linear-gradient(135deg,#3b1a08,#6b2f06);border-radius:14px;padding:16px 20px;margin-bottom:22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 4px 20px rgba(59,26,8,0.25)">
+    <div style="width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <i class="fas fa-bell" style="font-size:20px;color:#fde68a"></i>
     </div>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:15px;font-weight:800;color:#fff;margin-bottom:2px">
+        {{ $ventasPendientes == 1 ? '¡Tienes 1 venta nueva!' : "¡Tienes $ventasPendientes ventas nuevas!" }}
+      </div>
+      @foreach($ventasRecientes as $vr)
+        <div style="font-size:12px;color:rgba(255,255,255,0.65);margin-top:2px">
+          <i class="fas fa-circle" style="font-size:5px;vertical-align:middle;margin-right:4px"></i>
+          <strong style="color:rgba(255,255,255,0.85)">{{ $vr->comprador->name }}</strong> compró {{ number_format($vr->cantidad_kg,1) }} kg de <em>{{ $vr->lote->variedad }}</em>
+          <span style="color:rgba(255,255,255,0.4);margin-left:4px">· {{ $vr->created_at->diffForHumans() }}</span>
+        </div>
+      @endforeach
+    </div>
+    <a href="{{ route('caficultor.mis-ventas') }}" style="display:flex;align-items:center;gap:7px;padding:10px 20px;border-radius:10px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);color:#fff;font-size:13px;font-weight:700;text-decoration:none;transition:background 0.15s;flex-shrink:0;white-space:nowrap"
+       onmouseover="this.style.background='rgba(255,255,255,0.25)'" onmouseout="this.style.background='rgba(255,255,255,0.15)'">
+      <i class="fas fa-arrow-right"></i> Ver ventas
+    </a>
+  </div>
   @endif
 
   {{-- STATS --}}
   <div class="stats">
     <div class="stat">
-      <div class="stat-top">
-        <div class="stat-icon green"><i class="fas fa-coffee"></i></div>
-      </div>
+      <div class="stat-top"><div class="stat-icon si-1"><i class="fas fa-coffee"></i></div></div>
       <div>
-        <div class="stat-val">{{ $totalLotes }}</div>
+        <div class="stat-num">{{ $totalLotes }}</div>
         <div class="stat-label">Total lotes</div>
       </div>
     </div>
     <div class="stat">
-      <div class="stat-top">
-        <div class="stat-icon purple"><i class="fas fa-weight"></i></div>
-      </div>
+      <div class="stat-top"><div class="stat-icon si-2"><i class="fas fa-weight-hanging"></i></div></div>
       <div>
-        <div class="stat-val">{{ number_format($kgDisponibles, 0) }}</div>
+        <div class="stat-num">{{ number_format($kgDisponibles, 0) }}</div>
         <div class="stat-label">Kg disponibles</div>
       </div>
     </div>
     <div class="stat">
-      <div class="stat-top">
-        <div class="stat-icon amber"><i class="fas fa-chart-line"></i></div>
-      </div>
+      <div class="stat-top"><div class="stat-icon si-3"><i class="fas fa-handshake"></i></div></div>
       <div>
-        <div class="stat-val">{{ $totalVentas }}</div>
+        <div class="stat-num">{{ $totalVentas }}</div>
         <div class="stat-label">Total ventas</div>
       </div>
     </div>
     <div class="stat">
-      <div class="stat-top">
-        <div class="stat-icon teal"><i class="fas fa-dollar-sign"></i></div>
-      </div>
+      <div class="stat-top"><div class="stat-icon si-4"><i class="fas fa-dollar-sign"></i></div></div>
       <div>
-        <div class="stat-val" style="font-size:20px">${{ number_format($ingresosNetos, 0) }}</div>
+        <div class="stat-num" style="font-size:22px">${{ number_format($ingresosNetos, 0) }}</div>
         <div class="stat-label">Ingresos netos</div>
       </div>
     </div>
@@ -284,7 +321,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <i class="fas fa-coffee"></i> Mis lotes recientes
     </div>
     <a href="{{ route('caficultor.dashboard') }}" class="section-link">
-      Ver todos <i class="fas fa-arrow-right" style="font-size:12px"></i>
+      Ver todos <i class="fas fa-arrow-right"></i>
     </a>
   </div>
 
@@ -296,11 +333,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
           {{-- IMAGEN --}}
           <div class="lote-img">
             @if($lote->imagenes->first())
-              <img src="{{ asset('storage/' . $lote->imagenes->first()->ruta_imagen) }}"
-                   alt="{{ $lote->codigo_lote }}">
+              <img src="{{ asset('storage/' . $lote->imagenes->first()->ruta_imagen) }}" alt="{{ $lote->codigo_lote }}">
             @else
               <div class="lote-img-ph">
                 <i class="fas fa-coffee"></i>
+                <span>Sin imagen</span>
               </div>
             @endif
 
@@ -320,9 +357,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
             <div class="lote-meta">
               <span class="lote-code">{{ $lote->codigo_lote }}</span>
               @if($lote->puntaje_calidad)
-                <span class="lote-score">
-                  <i class="fas fa-star"></i> {{ $lote->puntaje_calidad }}/100
-                </span>
+                <span class="lote-score"><i class="fas fa-star"></i> {{ $lote->puntaje_calidad }}/100</span>
               @endif
             </div>
 
@@ -338,17 +373,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
                 {{ number_format($lote->altura_msnm, 0) }} msnm
               </div>
               <div class="lote-detail">
-                <i class="fas fa-calendar"></i>
-                {{ $lote->fecha_cosecha->format('d/m/Y') }}
+                <i class="fas fa-calendar-alt"></i>
+                Cosecha {{ $lote->fecha_cosecha->format('d/m/Y') }}
               </div>
             </div>
 
-            <div class="lote-footer">
+            <div class="lote-price-row">
               <div>
                 <div class="price-lbl">Precio por kg</div>
                 <div class="price-val">
-                  ${{ number_format($lote->precio_por_kg, 0) }}
-                  <span class="price-unit">COP</span>
+                  ${{ number_format($lote->precio_por_kg, 0) }}<span class="price-unit"> COP</span>
                 </div>
               </div>
             </div>
@@ -358,7 +392,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
                 <i class="fas fa-qrcode"></i> QR
               </a>
               <a href="{{ route('caficultor.lotes.editar', $lote->id) }}" class="btn-act btn-edit">
-                <i class="fas fa-edit"></i> Editar
+                <i class="fas fa-pen"></i> Editar
               </a>
               <a href="{{ route('caficultor.lotes.ver', $lote->id) }}" class="btn-act btn-see">
                 <i class="fas fa-eye"></i> Ver
@@ -372,9 +406,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 
   @else
     <div class="empty">
-      <i class="fas fa-coffee"></i>
-      <div class="empty-title">Aún no has registrado lotes</div>
-      <div class="empty-sub">Comienza registrando tu primer lote de café</div>
+      <div class="empty-icon"><i class="fas fa-coffee"></i></div>
+      <div class="empty-title">Aún no tienes lotes registrados</div>
+      <div class="empty-sub">Comienza registrando tu primer lote de café para conectar con compradores en todo el país.</div>
       <a href="{{ route('caficultor.lotes.crear') }}" class="btn-empty">
         <i class="fas fa-plus"></i> Registrar primer lote
       </a>
@@ -384,29 +418,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
   {{-- GUÍA --}}
   <div class="guide">
     <div class="guide-title">
-      <i class="fas fa-lightbulb"></i> Guía rápida
+      <i class="fas fa-route"></i> ¿Cómo funciona?
     </div>
     <div class="guide-steps">
       <div class="guide-step">
-        <div class="step-num sn1">1</div>
-        <div>
-          <div class="step-title">Registra tu lote</div>
-          <div class="step-desc">Ingresa peso, variedad, altura y sube fotos del proceso de beneficio.</div>
-        </div>
+        <div class="step-badge sb1">1</div>
+        <div class="step-title">Registra tu lote</div>
+        <div class="step-desc">Ingresa el peso, variedad, altura y sube fotos del proceso de beneficio de tu café.</div>
       </div>
       <div class="guide-step">
-        <div class="step-num sn2">2</div>
-        <div>
-          <div class="step-title">Código QR automático</div>
-          <div class="step-desc">El sistema genera un QR único con trazabilidad completa en blockchain.</div>
-        </div>
+        <div class="step-badge sb2">2</div>
+        <div class="step-title">Código QR automático</div>
+        <div class="step-desc">El sistema genera un QR único con trazabilidad completa registrada en blockchain.</div>
       </div>
       <div class="guide-step">
-        <div class="step-num sn3">3</div>
-        <div>
-          <div class="step-title">Recibe pedidos</div>
-          <div class="step-desc">Compradores verán tu lote y realizarán pedidos directamente.</div>
-        </div>
+        <div class="step-badge sb3">3</div>
+        <div class="step-title">Recibe pedidos</div>
+        <div class="step-desc">Los compradores verán tu lote en el marketplace y realizarán pedidos directamente.</div>
       </div>
     </div>
   </div>
@@ -414,84 +442,4 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 </div>
 </div>
 
-{{-- CAFÉBOT --}}
-<style>
-.cb-fab{position:fixed;bottom:28px;left:28px;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#1a4a14,#3d9e2a);color:#fff;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(26,74,20,0.45);z-index:500;display:flex;align-items:center;justify-content:center;transition:transform 0.2s,box-shadow 0.2s}
-.cb-fab::before{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(61,158,42,0.45);animation:cbRing 2.4s ease-out infinite;pointer-events:none}
-@keyframes cbRing{0%{opacity:.9;transform:scale(1)}65%{opacity:0;transform:scale(1.18)}100%{opacity:0;transform:scale(1.18)}}
-.cb-fab:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(26,74,20,0.55)}
-.cb-panel{position:fixed;bottom:94px;left:28px;width:320px;height:420px;background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,0.18);z-index:500;flex-direction:column;overflow:hidden;animation:cbSlide 0.25s ease;display:none}
-@keyframes cbSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.cb-header{background:linear-gradient(135deg,#1a4a14,#3d9e2a);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
-.cb-hinfo{display:flex;align-items:center;gap:10px}
-.cb-avatar{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.cb-name{color:#fff;font-size:13px;font-weight:600}
-.cb-status{font-size:10px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:4px}
-.cb-dot{width:6px;height:6px;border-radius:50%;background:#86efac;animation:cbPulse 2s infinite}
-@keyframes cbPulse{0%,100%{opacity:1}50%{opacity:.35}}
-.cb-close{background:rgba(255,255,255,0.2);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px}
-.cb-close:hover{background:rgba(255,255,255,0.35)}
-.cb-msgs{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#f4fbee}
-.cb-msg{display:flex}
-.cb-msg.bot{justify-content:flex-start}
-.cb-msg.user{justify-content:flex-end}
-.cb-bubble{max-width:82%;padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.5}
-.cb-msg.bot .cb-bubble{background:#fff;color:#1a2416;border:0.5px solid #e4e8df;border-bottom-left-radius:4px}
-.cb-msg.user .cb-bubble{background:linear-gradient(135deg,#246019,#3d9e2a);color:#fff;border-bottom-right-radius:4px}
-.cb-typing .cb-bubble{display:flex;gap:4px;align-items:center;padding:11px 14px}
-.cb-typing span{width:6px;height:6px;border-radius:50%;background:#9aac8e;animation:cbT 1.2s infinite}
-.cb-typing span:nth-child(2){animation-delay:.2s}
-.cb-typing span:nth-child(3){animation-delay:.4s}
-@keyframes cbT{0%,80%,100%{transform:scale(.8);opacity:.5}40%{transform:scale(1.2);opacity:1}}
-.cb-footer{display:flex;gap:7px;padding:10px 12px;border-top:0.5px solid #e4e8df;background:#fff;flex-shrink:0}
-.cb-input{flex:1;padding:8px 11px;border:1px solid #e4e8df;border-radius:9px;font-size:12.5px;outline:none;font-family:inherit;color:#1a2416}
-.cb-input:focus{border-color:#3d9e2a}
-.cb-send{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#246019,#3d9e2a);border:none;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.cb-send:hover{opacity:.85}
-@media(max-width:600px){.cb-panel{width:calc(100vw - 40px);left:20px}}
-</style>
-
-<button id="cbFab" class="cb-fab" aria-label="CaféBot - Asistente IA">
-  <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
-    <path d="M12 2a2 2 0 110 4 2 2 0 010-4zm5 7H7a1 1 0 00-1 1v5a1 1 0 001 1h1v3l3-3h4a1 1 0 001-1v-5a1 1 0 00-1-1zm-8 2h6v1H9v-1zm6 3H9v-1h6v1z"/>
-  </svg>
-</button>
-
-<div id="cbPanel" class="cb-panel">
-  <div class="cb-header">
-    <div class="cb-hinfo">
-      <div class="cb-avatar">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
-          <path d="M12 2a2 2 0 110 4 2 2 0 010-4zm5 7H7a1 1 0 00-1 1v5a1 1 0 001 1h1v3l3-3h4a1 1 0 001-1v-5a1 1 0 00-1-1z"/>
-        </svg>
-      </div>
-      <div>
-        <div class="cb-name">CaféBot</div>
-        <div class="cb-status"><span class="cb-dot"></span> Asistente IA</div>
-      </div>
-    </div>
-    <button id="cbClose" class="cb-close">✕</button>
-  </div>
-  <div id="cbMsgs" class="cb-msgs">
-    <div class="cb-msg bot"><div class="cb-bubble">¡Hola! Soy CaféBot. Te ayudo con precios de mercado, técnicas de cultivo, cómo mejorar la calidad de tu café y más. ¿En qué te ayudo?</div></div>
-  </div>
-  <div class="cb-footer">
-    <input id="cbInput" class="cb-input" type="text" placeholder="Pregunta sobre tu café..." maxlength="500">
-    <button id="cbSend" class="cb-send">
-      <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
-    </button>
-  </div>
-</div>
-
-<script>
-(function(){
-  const fab=document.getElementById('cbFab'),panel=document.getElementById('cbPanel'),close=document.getElementById('cbClose'),input=document.getElementById('cbInput'),send=document.getElementById('cbSend'),msgs=document.getElementById('cbMsgs');
-  let open=false;
-  function toggle(){open=!open;panel.style.display=open?'flex':'none';if(open){panel.style.flexDirection='column';input.focus();}}
-  function addMsg(t,tp){const d=document.createElement('div');d.className='cb-msg '+tp;d.innerHTML='<div class="cb-bubble">'+t.replace(/\n/g,'<br>')+'</div>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
-  function addTyping(){const d=document.createElement('div');d.className='cb-msg bot cb-typing';d.innerHTML='<div class="cb-bubble"><span></span><span></span><span></span></div>';msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
-  async function sendMsg(){const t=input.value.trim();if(!t||input.disabled)return;input.value='';input.disabled=true;send.disabled=true;addMsg(t,'user');const ty=addTyping();try{const r=await fetch('{{ route("asistente.chat") }}',{method:'POST',headers:{'Content-Type':'application/json','X-CSRF-TOKEN':'{{ csrf_token() }}'},body:JSON.stringify({message:t,context:'caficultor'})});const d=await r.json();ty.remove();addMsg(d.reply||'Sin respuesta.','bot');}catch(e){ty.remove();addMsg('Error de conexión.','bot');}input.disabled=false;send.disabled=false;input.focus();}
-  fab.addEventListener('click',toggle);close.addEventListener('click',toggle);send.addEventListener('click',sendMsg);input.addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg();});
-})();
-</script>
 @endsection

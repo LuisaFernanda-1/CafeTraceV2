@@ -1,119 +1,169 @@
 @extends('layouts.app')
 
-@section('title', 'Trazabilidad · ' . $lote->codigo_lote)
+@section('title', 'Trazabilidad · ' . $lote->codigo_lote . ' · CaféTrace')
 
 @section('content')
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --g800:#1a4a14;--g700:#246019;--g600:#2d7a1f;--g500:#3d9e2a;--g400:#5ab83a;--g100:#e8f5e0;
-  --amber:#c47c0a;--amber-bg:#fef3d6;
-  --cream:#fafaf7;--white:#fff;--border:#e4e8df;--text:#1a2416;--muted:#5a6e52;--hint:#9aac8e;
+  --c50:#fffbf5;--c100:#fef3c7;--c200:#fde68a;--c300:#f59e0b;
+  --c400:#d97706;--c500:#b45309;--c600:#92400e;--c700:#6b2f06;
+  --c800:#3b1a08;--c900:#2d1b0e;--c950:#1e0e05;
+  --bg:#faf6f0;--surface:#fff;--border:#ede8e0;--border2:#e0d6cc;
+  --txt:#2d1b0e;--muted:#7c5a3c;--hint:#b8967a;
 }
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
 
 /* NAV */
-.nav{background:var(--g800);height:62px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,255,255,0.07)}
+.nav{background:var(--c950);height:62px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 14px rgba(0,0,0,0.35)}
 .nav-brand{display:flex;align-items:center;gap:12px}
-.nav-logo{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.2);overflow:hidden;background:#fff}
+.nav-logo{width:36px;height:36px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.18);overflow:hidden;background:rgba(255,255,255,0.08)}
 .nav-logo img{width:100%;height:100%;object-fit:cover;display:block}
-.nav-title{font-size:15px;font-weight:600;color:#fff}
-.nav-sub{font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:2px;text-transform:uppercase}
-.nav-badge{display:flex;align-items:center;gap:7px;background:rgba(141,212,104,0.15);border:1px solid rgba(141,212,104,0.25);padding:6px 14px;border-radius:999px}
-.nav-badge-dot{width:7px;height:7px;border-radius:50%;background:#86efac;animation:dotPulse 1.8s infinite}
-@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
-.nav-badge-label{font-size:11px;color:#86efac;font-weight:600}
-.btn-home{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);font-size:13px;text-decoration:none;transition:all 0.15s}
-.btn-home:hover{background:rgba(255,255,255,0.15);color:#fff}
+.nav-title{font-size:15px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.nav-sub{font-size:9.5px;color:rgba(255,255,255,0.4);letter-spacing:1.8px;text-transform:uppercase}
+.nav-right{display:flex;align-items:center;gap:10px}
+.verified-badge{display:flex;align-items:center;gap:7px;background:rgba(253,230,138,0.12);border:1px solid rgba(253,230,138,0.25);padding:7px 16px;border-radius:999px}
+.verified-dot{width:7px;height:7px;border-radius:50%;background:var(--c200);animation:dotPulse 1.8s infinite}
+@keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.verified-txt{font-size:11px;color:var(--c200);font-weight:700;letter-spacing:0.3px}
+.btn-home{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);font-size:13px;font-weight:600;text-decoration:none;transition:all 0.15s;border:1px solid rgba(255,255,255,0.12)}
+.btn-home:hover{background:rgba(255,255,255,0.14);color:#fff}
 
 /* MAIN */
-.main{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.main{max-width:1000px;margin:0 auto;padding:28px 20px 60px}
 
-/* HERO CODE */
-.hero-code{background:linear-gradient(135deg,var(--g800),var(--g600));border-radius:18px;padding:24px 28px;margin-bottom:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
-.hero-code-left{display:flex;align-items:center;gap:16px}
-.hero-icon{width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.hero-icon svg{width:26px;height:26px;fill:#fff}
-.hero-label{font-size:11px;color:rgba(255,255,255,0.6);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
-.hero-code-val{font-size:20px;font-weight:700;color:#fff;letter-spacing:1px;font-family:monospace}
-.hero-verified{display:flex;align-items:center;gap:8px;background:rgba(134,239,172,0.15);border:1px solid rgba(134,239,172,0.3);padding:8px 16px;border-radius:999px}
-.hero-verified svg{width:16px;height:16px;fill:#86efac;flex-shrink:0}
-.hero-verified-txt{font-size:12px;font-weight:600;color:#86efac}
+/* HERO */
+.hero{background:linear-gradient(145deg,var(--c950) 0%,var(--c800) 45%,var(--c700) 75%,var(--c600) 100%);border-radius:20px;padding:26px 28px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:350px;height:350px;border-radius:50%;background:rgba(255,255,255,0.04);top:-180px;right:-80px;pointer-events:none}
+.hero::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.03);bottom:-100px;left:140px;pointer-events:none}
+.hero-left{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
+.hero-icon{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,0.14);border:1.5px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hero-label{font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:1.5px;text-transform:uppercase;font-weight:600;margin-bottom:5px}
+.hero-code{font-size:21px;font-weight:800;color:#fff;letter-spacing:1.5px;font-family:monospace}
+.hero-verified{position:relative;z-index:1;display:flex;align-items:center;gap:8px;background:rgba(253,230,138,0.1);border:1.5px solid rgba(253,230,138,0.2);padding:10px 18px;border-radius:999px}
+.hero-check{font-size:16px;color:var(--c200)}
+.hero-verified-txt{font-size:12px;font-weight:700;color:var(--c200)}
 
 /* GRID */
-.grid-2{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.grid-2{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
 
 /* CARDS */
-.card{background:var(--white);border:0.5px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:18px}
-.card-last{margin-bottom:0}
-.card-header{padding:16px 20px;border-bottom:0.5px solid var(--border);display:flex;align-items:center;gap:10px}
-.card-header svg{width:16px;height:16px;fill:var(--g500);flex-shrink:0}
-.card-header-title{font-size:14px;font-weight:600;color:var(--text)}
-.card-body{padding:18px 20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;overflow:hidden;margin-bottom:18px;transition:border-color 0.2s}
+.card:last-child{margin-bottom:0}
+.card-header{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;background:var(--bg)}
+.card-header i{font-size:16px;color:var(--c500);flex-shrink:0}
+.card-header-title{font-size:14px;font-weight:700;color:var(--txt);letter-spacing:-0.1px}
+.card-body{padding:20px 22px}
 
 /* GALLERY */
-.gallery-main{width:100%;height:260px;object-fit:cover;display:block;background:var(--g100)}
-.gallery-thumbs{display:flex;gap:8px;padding:12px 20px;overflow-x:auto;background:var(--cream);border-top:0.5px solid var(--border)}
-.thumb{width:56px;height:56px;border-radius:8px;object-fit:cover;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:border-color 0.15s}
-.thumb:hover{border-color:var(--g400)}
+.gallery-main{width:100%;height:280px;object-fit:cover;display:block;background:linear-gradient(135deg,var(--c800),var(--c950));transition:opacity 0.2s}
+.gallery-thumbs{display:flex;gap:8px;padding:12px 22px;overflow-x:auto;background:var(--bg);border-top:1px solid var(--border)}
+.thumb{width:54px;height:54px;border-radius:9px;object-fit:cover;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:all 0.15s}
+.thumb:hover{border-color:var(--c400);transform:scale(1.05)}
 
 /* BADGES */
-.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:600}
-.badge-green{background:var(--g100);color:var(--g700)}
-.badge-blue{background:#eff6ff;color:#1d4ed8}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:999px;font-size:11px;font-weight:700}
+.badge-org{background:#fef3c7;color:var(--c600)}
+.badge-justo{background:#eff6ff;color:#1d4ed8}
+.badge-estado{background:var(--c50);color:var(--c700)}
 
-/* STATS */
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
-.stat{background:var(--cream);border:0.5px solid var(--border);border-radius:12px;padding:14px;text-align:center}
-.stat-val{font-size:18px;font-weight:700;color:var(--text);line-height:1}
-.stat-lbl{font-size:10px;color:var(--hint);margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:13px;padding:15px;text-align:center;transition:border-color 0.15s}
+.stat:hover{border-color:var(--c300)}
+.stat-val{font-size:18px;font-weight:800;color:var(--txt);line-height:1;letter-spacing:-0.3px}
+.stat-lbl{font-size:10px;color:var(--hint);margin-top:4px;text-transform:uppercase;letter-spacing:0.8px;font-weight:700}
+.stat-icon{font-size:18px;color:var(--c400);margin-bottom:7px;display:block}
 
-/* DESCRIPCION */
-.desc{font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:18px}
+/* DESCRIPCIÓN */
+.desc{font-size:13.5px;color:var(--muted);line-height:1.8;margin-bottom:20px;padding:16px;background:var(--bg);border-radius:12px;border:1px solid var(--border)}
 
 /* TIMELINE PRODUCCIÓN */
-.tl-prod{position:relative;padding-left:32px}
-.tl-prod::before{content:'';position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--g400),var(--amber))}
-.tl-item{position:relative;margin-bottom:18px}
+.tl-prod{position:relative;padding-left:36px}
+.tl-prod::before{content:'';position:absolute;left:11px;top:12px;bottom:12px;width:2px;background:linear-gradient(to bottom,var(--c600),var(--c300))}
+.tl-item{position:relative;margin-bottom:20px}
 .tl-item:last-child{margin-bottom:0}
-.tl-circle{position:absolute;left:-32px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.tl-circle svg{width:10px;height:10px;fill:#fff}
-.tl-g{background:var(--g500)}
-.tl-b{background:#3b82f6}
-.tl-p{background:#8b5cf6}
-.tl-c{background:#06b6d4}
-.tl-a{background:var(--amber)}
-.tl-text{}
-.tl-title{font-size:13px;font-weight:600;color:var(--text)}
-.tl-date{font-size:11px;color:var(--hint);margin-top:2px}
+.tl-circle{position:absolute;left:-36px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid rgba(255,255,255,0.3)}
+.tl-circle i{font-size:10px;color:#fff}
+.tl-c-harvest{background:var(--c700)}
+.tl-c-depulp{background:#185fa5}
+.tl-c-ferm{background:#534ab7}
+.tl-c-wash{background:#0891b2}
+.tl-c-dry{background:var(--c400)}
+.tl-title{font-size:13.5px;font-weight:700;color:var(--txt)}
+.tl-date{font-size:12px;color:var(--hint);margin-top:2px;font-weight:500}
 
 /* CAFICULTOR CARD */
-.caf-head{text-align:center;padding-bottom:16px;border-bottom:0.5px solid var(--border);margin-bottom:16px}
-.caf-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--g400),var(--g700));display:flex;align-items:center;justify-content:center;margin:0 auto 10px;border:3px solid var(--g100)}
-.caf-avatar svg{width:30px;height:30px;fill:#fff}
-.caf-name{font-size:15px;font-weight:600;color:var(--text)}
-.caf-role{font-size:11px;color:var(--hint);margin-top:2px;text-transform:uppercase;letter-spacing:1px}
-.caf-info-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
-.caf-info-row svg{width:14px;height:14px;fill:var(--g500);flex-shrink:0;margin-top:2px}
-.caf-info-lbl{font-size:10px;color:var(--hint);margin-bottom:2px;text-transform:uppercase;letter-spacing:0.5px}
-.caf-info-val{font-size:13px;font-weight:500;color:var(--text)}
+.caf-avatar{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--c600),var(--c800));display:flex;align-items:center;justify-content:center;margin:0 auto 12px;border:3px solid var(--c100);box-shadow:0 4px 16px rgba(107,47,6,0.2)}
+.caf-avatar i{font-size:28px;color:rgba(255,255,255,0.8)}
+.caf-name{font-size:16px;font-weight:800;color:var(--txt);text-align:center;letter-spacing:-0.2px}
+.caf-role{font-size:11px;color:var(--hint);margin-top:3px;text-align:center;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+.caf-divider{height:1px;background:var(--border);margin:16px 0}
+.caf-row{display:flex;align-items:flex-start;gap:11px;margin-bottom:13px}
+.caf-row:last-child{margin-bottom:0}
+.caf-row i{font-size:14px;color:var(--c500);flex-shrink:0;margin-top:2px;width:16px;text-align:center}
+.caf-lbl{font-size:10px;color:var(--hint);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
+.caf-val{font-size:13px;font-weight:600;color:var(--txt)}
 
 /* VERIFICACIÓN */
-.verif{background:linear-gradient(135deg,var(--g100),var(--amber-bg));border:0.5px solid var(--border);border-radius:16px;padding:18px 20px}
-.verif-title{font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.verif-title svg{width:15px;height:15px;fill:var(--amber)}
-.verif-item{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:12.5px;color:var(--muted)}
+.verif{background:linear-gradient(145deg,var(--c50),var(--c100));border:1.5px solid var(--c200);border-radius:18px;padding:20px}
+.verif-title{font-size:14px;font-weight:800;color:var(--c700);display:flex;align-items:center;gap:9px;margin-bottom:16px;letter-spacing:-0.1px}
+.verif-item{display:flex;align-items:center;gap:9px;margin-bottom:11px;font-size:13px;color:var(--muted);font-weight:500}
 .verif-item:last-child{margin-bottom:0}
-.verif-item svg{width:14px;height:14px;fill:var(--g500);flex-shrink:0}
+.verif-item i{font-size:14px;color:var(--c500);flex-shrink:0}
 
-/* BLOCKCHAIN */
-.hash-box{background:var(--cream);border:0.5px solid var(--border);border-radius:10px;padding:12px 14px}
-.hash-lbl{font-size:10px;color:var(--hint);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px}
-.hash-val{font-size:10px;font-family:monospace;color:var(--muted);word-break:break-all;line-height:1.6}
+/* BLOCKCHAIN MEJORADO */
+.bc-wrap{margin-top:4px;margin-bottom:0}
+.bc-verified{background:linear-gradient(145deg,#050d14,#0a1a1a,#051408);border:1.5px solid rgba(34,197,94,0.22);border-radius:20px;padding:22px 24px;position:relative;overflow:hidden}
+.bc-verified::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 60%,rgba(34,197,94,0.07) 0%,transparent 65%);pointer-events:none}
+.bc-pending{background:linear-gradient(145deg,var(--c950),var(--c900));border:1.5px solid rgba(253,230,138,0.18);border-radius:20px;padding:22px 24px;position:relative;overflow:hidden}
+.bc-pending::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(253,230,138,0.05) 0%,transparent 65%);pointer-events:none}
 
-@media(max-width:760px){.grid-2{grid-template-columns:1fr}.stats-row{grid-template-columns:repeat(3,1fr)}.hero-code{flex-direction:column}.main{padding:16px 14px 48px}}
-@media(max-width:400px){.stats-row{grid-template-columns:1fr 1fr}.nav-badge{display:none}}
+.bc-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px;position:relative;z-index:1}
+.bc-title{font-size:15px;font-weight:800;color:#fff;display:flex;align-items:center;gap:9px;letter-spacing:-0.2px}
+.bc-title i{font-size:16px}
+
+.pill-ok{display:inline-flex;align-items:center;gap:7px;background:rgba(34,197,94,0.12);border:1.5px solid rgba(34,197,94,0.3);padding:6px 14px;border-radius:999px}
+.pill-ok-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0;animation:bcGlow 2s infinite}
+@keyframes bcGlow{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.5)}50%{box-shadow:0 0 0 5px rgba(34,197,94,0)}}
+.pill-ok-txt{font-size:11.5px;font-weight:700;color:#4ade80;letter-spacing:0.2px}
+
+.pill-pending{display:inline-flex;align-items:center;gap:7px;background:rgba(253,230,138,0.08);border:1.5px solid rgba(253,230,138,0.22);padding:6px 14px;border-radius:999px}
+.pill-pending-dot{width:8px;height:8px;border-radius:50%;background:var(--c200);flex-shrink:0;animation:dotPulse 1.8s infinite}
+.pill-pending-txt{font-size:11.5px;font-weight:700;color:var(--c200);letter-spacing:0.2px}
+
+.bc-body{position:relative;z-index:1}
+.bc-hash-label{font-size:10px;color:rgba(255,255,255,0.32);font-weight:700;text-transform:uppercase;letter-spacing:0.9px;margin-bottom:7px;display:flex;align-items:center;gap:6px}
+.bc-hash-label i{font-size:10px;color:rgba(34,197,94,0.55)}
+.bc-hash-short{font-family:monospace;font-size:15px;font-weight:700;color:rgba(255,255,255,0.88);letter-spacing:1.5px;margin-bottom:10px}
+.bc-hash-box{background:rgba(0,0,0,0.32);border:1px solid rgba(34,197,94,0.1);border-radius:10px;padding:11px 14px;font-family:monospace;font-size:10px;color:rgba(255,255,255,0.5);word-break:break-all;line-height:1.85;letter-spacing:0.3px;margin-bottom:12px}
+.bc-hash-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bc-copy-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;background:rgba(34,197,94,0.1);border:1.5px solid rgba(34,197,94,0.22);color:#4ade80;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:inherit}
+.bc-copy-btn:hover{background:rgba(34,197,94,0.18);border-color:rgba(34,197,94,0.42)}
+.bc-copy-btn.copied{background:rgba(34,197,94,0.25);border-color:#4ade80;color:#86efac}
+.bc-immutable-note{font-size:11px;color:rgba(255,255,255,0.28);display:flex;align-items:center;gap:5px;font-weight:500}
+.bc-immutable-note i{font-size:11px;color:rgba(34,197,94,0.45)}
+
+.bc-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);position:relative;z-index:1}
+.bc-meta-item{display:flex;flex-direction:column;gap:3px}
+.bc-meta-lbl{font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.7px;font-weight:700;display:flex;align-items:center;gap:5px}
+.bc-meta-lbl i{font-size:10px;color:rgba(34,197,94,0.45)}
+.bc-meta-val{font-size:13px;color:rgba(255,255,255,0.65);font-weight:600}
+
+.bc-pending-body{text-align:center;padding:8px 0 4px;position:relative;z-index:1}
+.bc-pending-icon-wrap{width:64px;height:64px;border-radius:50%;background:rgba(253,230,138,0.08);border:1.5px solid rgba(253,230,138,0.18);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.bc-pending-icon-wrap i{font-size:26px;color:var(--c300)}
+.bc-pending-title{font-size:15px;font-weight:800;color:rgba(255,255,255,0.75);margin-bottom:8px}
+.bc-pending-desc{font-size:12.5px;color:rgba(255,255,255,0.38);line-height:1.75;max-width:340px;margin:0 auto}
+
+/* FOOTER */
+.page-footer{text-align:center;padding:32px 20px;color:var(--hint);font-size:12px}
+.page-footer a{color:var(--c500);text-decoration:none;font-weight:600}
+.page-footer a:hover{color:var(--c700)}
+
+@media(max-width:760px){.grid-2{grid-template-columns:1fr}.stats-row{grid-template-columns:repeat(3,1fr)}.hero{flex-direction:column}.main{padding:16px 14px 48px}}
+@media(max-width:440px){.stats-row{grid-template-columns:1fr 1fr}.hero-code{font-size:16px}.verified-badge{display:none}}
 </style>
 
 <div>
@@ -121,39 +171,47 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 <nav class="nav">
   <div class="nav-brand">
     <div class="nav-logo"><img src="{{ asset('images/CafeTrace.png') }}" alt="CaféTrace"></div>
-    <div><div class="nav-title">CaféTrace</div><div class="nav-sub">Trazabilidad</div></div>
+    <div><div class="nav-title">CaféTrace</div><div class="nav-sub">Trazabilidad pública</div></div>
   </div>
-  <div style="display:flex;align-items:center;gap:10px">
-    <div class="nav-badge">
-      <span class="nav-badge-dot"></span>
-      <span class="nav-badge-label">Verificado</span>
+  <div class="nav-right">
+    @if($lote->hash_blockchain)
+    <div class="verified-badge">
+      <span class="verified-dot"></span>
+      <span class="verified-txt">Verificado en blockchain</span>
     </div>
-    <a href="/" class="btn-home">
-      <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-      Inicio
-    </a>
+    @endif
+    <a href="/" class="btn-home"><i class="fas fa-home"></i> Inicio</a>
   </div>
 </nav>
 
 <div class="main">
+
   {{-- HERO --}}
-  <div class="hero-code">
-    <div class="hero-code-left">
+  <div class="hero">
+    <div class="hero-left">
       <div class="hero-icon">
-        <svg viewBox="0 0 24 24"><path d="M2 21l1.65-3.8A9 9 0 1112 21H2zm10-2a7 7 0 100-14 7 7 0 000 14z"/></svg>
+        <i class="fas fa-coffee" style="font-size:22px;color:#fff"></i>
       </div>
       <div>
         <div class="hero-label">Código de trazabilidad</div>
-        <div class="hero-code-val">{{ $lote->codigo_lote }}</div>
+        <div class="hero-code">{{ $lote->codigo_lote }}</div>
       </div>
     </div>
+    @if($lote->hash_blockchain)
     <div class="hero-verified">
-      <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-      <span class="hero-verified-txt">Trazabilidad blockchain verificada</span>
+      <i class="fas fa-shield-alt hero-check"></i>
+      <span class="hero-verified-txt">Trazabilidad verificada</span>
     </div>
+    @else
+    <div class="hero-verified" style="background:rgba(253,230,138,0.07);border-color:rgba(253,230,138,0.15)">
+      <i class="fas fa-clock hero-check" style="color:var(--c200)"></i>
+      <span class="hero-verified-txt" style="color:var(--c200)">Registro pendiente</span>
+    </div>
+    @endif
   </div>
 
   <div class="grid-2">
+
     {{-- COLUMNA PRINCIPAL --}}
     <div>
 
@@ -164,7 +222,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
         @if($lote->imagenes->count() > 1)
         <div class="gallery-thumbs">
           @foreach($lote->imagenes as $img)
-          <img class="thumb" src="{{ asset('storage/' . $img->ruta_imagen) }}" onclick="document.getElementById('imgMain').src=this.src" alt="">
+          <img class="thumb" src="{{ asset('storage/' . $img->ruta_imagen) }}"
+               onclick="document.getElementById('imgMain').src=this.src" alt="">
           @endforeach
         </div>
         @endif
@@ -174,163 +233,118 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       {{-- INFO LOTE --}}
       <div class="card">
         <div class="card-header">
-          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm1 17.93V18h-2v1.93A8 8 0 014.07 13H6v-2H4.07A8 8 0 0111 4.07V6h2V4.07A8 8 0 0119.93 11H18v2h1.93A8 8 0 0113 19.93z"/></svg>
+          <i class="fas fa-info-circle"></i>
           <span class="card-header-title">Café {{ $lote->variedad }}</span>
         </div>
         <div class="card-body">
+
           <div class="badges">
             @if($lote->es_organico)
-              <span class="badge badge-green">
-                <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M17 8C8 10 5.9 16.17 3.82 21.33L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2z"/></svg>
-                Orgánico
-              </span>
+              <span class="badge badge-org"><i class="fas fa-leaf"></i> Orgánico</span>
             @endif
             @if($lote->comercio_justo)
-              <span class="badge badge-blue">
-                <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><path d="M11 6.5A2.5 2.5 0 0113.5 4H22v13h-8.5A2.5 2.5 0 0011 19.5V6.5zM2 7h7v13H2V7z"/></svg>
-                Comercio justo
-              </span>
+              <span class="badge badge-justo"><i class="fas fa-handshake"></i> Comercio Justo</span>
             @endif
-            <span class="badge" style="background:#f3e8ff;color:#7c3aed">{{ $lote->estado }}</span>
+            <span class="badge badge-estado"><i class="fas fa-circle" style="font-size:8px"></i> {{ ucfirst($lote->estado) }}</span>
+            @if($lote->puntaje_calidad)
+              <span class="badge" style="background:#fef3c7;color:var(--c600)"><i class="fas fa-star"></i> {{ $lote->puntaje_calidad }}/100</span>
+            @endif
           </div>
 
           <div class="stats-row">
             <div class="stat">
-              <div class="stat-val">{{ number_format($lote->peso_kg, 0) }} kg</div>
+              <i class="fas fa-weight-hanging stat-icon"></i>
+              <div class="stat-val">{{ number_format($lote->peso_kg, 0) }}<span style="font-size:12px;font-weight:500"> kg</span></div>
               <div class="stat-lbl">Peso total</div>
             </div>
             <div class="stat">
+              <i class="fas fa-mountain stat-icon"></i>
               <div class="stat-val">{{ number_format($lote->altura_msnm, 0) }}</div>
               <div class="stat-lbl">msnm</div>
             </div>
             <div class="stat">
-              <div class="stat-val">{{ $lote->fecha_cosecha->format('d/m/Y') }}</div>
+              <i class="fas fa-calendar-alt stat-icon"></i>
+              <div class="stat-val" style="font-size:13px">{{ $lote->fecha_cosecha->format('d/m/Y') }}</div>
               <div class="stat-lbl">Cosecha</div>
             </div>
           </div>
 
           @if($lote->descripcion)
-            <p class="desc">{{ $lote->descripcion }}</p>
+            <div class="desc">{{ $lote->descripcion }}</div>
           @endif
 
-          {{-- PROCESO --}}
-          <div class="card-header" style="padding:0 0 12px 0;border-bottom:0.5px solid var(--border);margin-bottom:16px">
-            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          {{-- PROCESO PRODUCTIVO --}}
+          <div class="card-header" style="padding:0 0 13px;border-bottom:1px solid var(--border);margin-bottom:18px;background:transparent">
+            <i class="fas fa-route"></i>
             <span class="card-header-title">Proceso de producción</span>
           </div>
           <div class="tl-prod">
             @if($lote->fecha_cosecha)
             <div class="tl-item">
-              <div class="tl-circle tl-g">
-                <svg viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.33L5.71 22l1-2.3A4.49 4.49 0 008 20C19 20 22 3 22 3c-1 2-8 2-8 2z"/></svg>
-              </div>
-              <div class="tl-text">
-                <div class="tl-title">Cosecha</div>
-                <div class="tl-date">{{ $lote->fecha_cosecha->format('d \d\e F \d\e Y') }}</div>
-              </div>
+              <div class="tl-circle tl-c-harvest"><i class="fas fa-seedling"></i></div>
+              <div><div class="tl-title">Cosecha</div><div class="tl-date">{{ $lote->fecha_cosecha->isoFormat('D [de] MMMM [de] YYYY') }}</div></div>
             </div>
             @endif
             @if($lote->fecha_despulpado)
             <div class="tl-item">
-              <div class="tl-circle tl-b">
-                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 18a8 8 0 110-16 8 8 0 010 16z"/></svg>
-              </div>
-              <div class="tl-text">
-                <div class="tl-title">Despulpado</div>
-                <div class="tl-date">{{ $lote->fecha_despulpado->format('d \d\e F \d\e Y') }}</div>
-              </div>
+              <div class="tl-circle tl-c-depulp"><i class="fas fa-tint"></i></div>
+              <div><div class="tl-title">Despulpado</div><div class="tl-date">{{ $lote->fecha_despulpado->isoFormat('D [de] MMMM [de] YYYY') }}</div></div>
             </div>
             @endif
             @if($lote->fecha_fermentacion)
             <div class="tl-item">
-              <div class="tl-circle tl-p">
-                <svg viewBox="0 0 24 24"><path d="M7 2v2H5v14a2 2 0 002 2h10a2 2 0 002-2V4h-2V2H7z"/></svg>
-              </div>
-              <div class="tl-text">
-                <div class="tl-title">Fermentación</div>
-                <div class="tl-date">{{ $lote->fecha_fermentacion->format('d \d\e F \d\e Y') }}</div>
-              </div>
+              <div class="tl-circle tl-c-ferm"><i class="fas fa-flask"></i></div>
+              <div><div class="tl-title">Fermentación</div><div class="tl-date">{{ $lote->fecha_fermentacion->isoFormat('D [de] MMMM [de] YYYY') }}</div></div>
             </div>
             @endif
             @if($lote->fecha_lavado)
             <div class="tl-item">
-              <div class="tl-circle tl-c">
-                <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93s3.05-7.44 7-7.93v15.86z"/></svg>
-              </div>
-              <div class="tl-text">
-                <div class="tl-title">Lavado</div>
-                <div class="tl-date">{{ $lote->fecha_lavado->format('d \d\e F \d\e Y') }}</div>
-              </div>
+              <div class="tl-circle tl-c-wash"><i class="fas fa-water"></i></div>
+              <div><div class="tl-title">Lavado</div><div class="tl-date">{{ $lote->fecha_lavado->isoFormat('D [de] MMMM [de] YYYY') }}</div></div>
             </div>
             @endif
             @if($lote->fecha_secado)
             <div class="tl-item">
-              <div class="tl-circle tl-a">
-                <svg viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1z"/></svg>
-              </div>
-              <div class="tl-text">
-                <div class="tl-title">Secado</div>
-                <div class="tl-date">{{ $lote->fecha_secado->format('d \d\e F \d\e Y') }}</div>
-              </div>
+              <div class="tl-circle tl-c-dry"><i class="fas fa-sun"></i></div>
+              <div><div class="tl-title">Secado</div><div class="tl-date">{{ $lote->fecha_secado->isoFormat('D [de] MMMM [de] YYYY') }}</div></div>
             </div>
             @endif
           </div>
         </div>
       </div>
-
-      {{-- BLOCKCHAIN --}}
-      @if($lote->hash_blockchain)
-      <div class="card card-last">
-        <div class="card-header">
-          <svg viewBox="0 0 24 24"><path d="M10.9 2.1l9.899 1.415 1.414 9.9-9.192 9.192a1 1 0 01-1.414 0l-9.9-9.9a1 1 0 010-1.414L10.9 2.1zm.707 2.122L3.828 12l8.486 8.485 7.778-7.778-1.06-7.425-7.425-1.06zM15.5 8a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg>
-          <span class="card-header-title">Registro blockchain</span>
-        </div>
-        <div class="card-body">
-          <div class="hash-box">
-            <div class="hash-lbl">Hash de verificación</div>
-            <div class="hash-val">{{ $lote->hash_blockchain }}</div>
-          </div>
-          @if($lote->fecha_registro_blockchain)
-          <p style="font-size:11px;color:var(--hint);margin-top:8px">Registrado el {{ $lote->fecha_registro_blockchain->format('d/m/Y H:i') }}</p>
-          @endif
-        </div>
-      </div>
-      @endif
 
     </div>
 
     {{-- COLUMNA LATERAL --}}
     <div>
+
       {{-- CAFICULTOR --}}
       <div class="card">
         <div class="card-header">
-          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          <i class="fas fa-user-circle"></i>
           <span class="card-header-title">Productor</span>
         </div>
         <div class="card-body">
-          <div class="caf-head">
-            <div class="caf-avatar">
-              <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-            </div>
-            <div class="caf-name">{{ $lote->caficultor->name }}</div>
-            <div class="caf-role">Caficultor</div>
-          </div>
+          <div class="caf-avatar"><i class="fas fa-user"></i></div>
+          <div class="caf-name">{{ $lote->caficultor->name }}</div>
+          <div class="caf-role">Caficultor certificado</div>
+          <div class="caf-divider"></div>
           @if($lote->caficultor->nombre_finca ?? null)
-          <div class="caf-info-row">
-            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-            <div><div class="caf-info-lbl">Finca</div><div class="caf-info-val">{{ $lote->caficultor->nombre_finca }}</div></div>
+          <div class="caf-row">
+            <i class="fas fa-home"></i>
+            <div><div class="caf-lbl">Finca</div><div class="caf-val">{{ $lote->caficultor->nombre_finca }}</div></div>
           </div>
           @endif
           @if($lote->caficultor->departamento ?? null)
-          <div class="caf-info-row">
-            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-            <div><div class="caf-info-lbl">Ubicación</div><div class="caf-info-val">{{ $lote->caficultor->municipio ? $lote->caficultor->municipio . ', ' : '' }}{{ $lote->caficultor->departamento }}</div></div>
+          <div class="caf-row">
+            <i class="fas fa-map-marker-alt"></i>
+            <div><div class="caf-lbl">Ubicación</div><div class="caf-val">{{ $lote->caficultor->municipio ? $lote->caficultor->municipio . ', ' : '' }}{{ $lote->caficultor->departamento }}</div></div>
           </div>
           @endif
           @if($lote->caficultor->hectareas ?? null)
-          <div class="caf-info-row">
-            <svg viewBox="0 0 24 24"><path d="M3 5H1v16a2 2 0 002 2h16v-2H3V5zm18-4H7a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V3a2 2 0 00-2-2zm0 16H7V3h14v14z"/></svg>
-            <div><div class="caf-info-lbl">Extensión</div><div class="caf-info-val">{{ $lote->caficultor->hectareas }} hectáreas</div></div>
+          <div class="caf-row">
+            <i class="fas fa-expand-arrows-alt"></i>
+            <div><div class="caf-lbl">Extensión</div><div class="caf-val">{{ $lote->caficultor->hectareas }} hectáreas</div></div>
           </div>
           @endif
         </div>
@@ -339,28 +353,122 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
       {{-- VERIFICACIÓN --}}
       <div class="verif">
         <div class="verif-title">
-          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-          Verificación CaféTrace
+          <i class="fas fa-shield-alt" style="font-size:16px"></i> Verificación CaféTrace
         </div>
-        <div class="verif-item">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          Trazabilidad 100% verificada
+        <div class="verif-item"><i class="fas fa-check-circle"></i> Trazabilidad 100% verificada</div>
+        <div class="verif-item"><i class="fas fa-check-circle"></i> Información auténtica del productor</div>
+        <div class="verif-item"><i class="fas fa-check-circle"></i> Proceso documentado paso a paso</div>
+        <div class="verif-item"><i class="fas fa-check-circle"></i> Sin intermediarios · Directo del campo</div>
+      </div>
+
+    </div>
+  </div>
+
+  {{-- BLOCKCHAIN VERIFICACIÓN --}}
+  <div class="bc-wrap">
+    @if($lote->hash_blockchain)
+    <div class="bc-verified">
+      <div class="bc-header">
+        <div class="bc-title">
+          <i class="fas fa-link" style="color:#4ade80"></i>
+          Registro en Blockchain
         </div>
-        <div class="verif-item">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          Información auténtica del productor
+        <div class="pill-ok">
+          <span class="pill-ok-dot"></span>
+          <span class="pill-ok-txt">Verificado · Inmutable</span>
         </div>
-        <div class="verif-item">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          Proceso documentado paso a paso
+      </div>
+
+      <div class="bc-body">
+        <div class="bc-hash-label"><i class="fas fa-fingerprint"></i> Hash de verificación SHA-256</div>
+        <div class="bc-hash-short">
+          {{ strtoupper(substr($lote->hash_blockchain, 0, 8)) }}…{{ strtoupper(substr($lote->hash_blockchain, -8)) }}
         </div>
-        <div class="verif-item">
-          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          Sin intermediarios · Directo del campo
+        <div class="bc-hash-box">{{ $lote->hash_blockchain }}</div>
+        <div class="bc-hash-actions">
+          <button class="bc-copy-btn" id="bc-copy-btn" onclick="copyHash()">
+            <i class="fas fa-copy" id="bc-copy-icon"></i>
+            <span id="bc-copy-label">Copiar hash</span>
+          </button>
+          <span class="bc-immutable-note">
+            <i class="fas fa-lock"></i>
+            Este hash no puede ser modificado. Cualquier cambio en los datos produciría un hash diferente.
+          </span>
+        </div>
+      </div>
+
+      <div class="bc-meta">
+        @if($lote->fecha_registro_blockchain)
+        <div class="bc-meta-item">
+          <span class="bc-meta-lbl"><i class="fas fa-calendar-check"></i> Fecha de registro</span>
+          <span class="bc-meta-val">{{ $lote->fecha_registro_blockchain->isoFormat('D [de] MMMM [de] YYYY') }}</span>
+        </div>
+        <div class="bc-meta-item">
+          <span class="bc-meta-lbl"><i class="fas fa-clock"></i> Hora (UTC-5)</span>
+          <span class="bc-meta-val">{{ $lote->fecha_registro_blockchain->format('H:i:s') }}</span>
+        </div>
+        <div class="bc-meta-item">
+          <span class="bc-meta-lbl"><i class="fas fa-hourglass-half"></i> Antigüedad</span>
+          <span class="bc-meta-val">{{ $lote->fecha_registro_blockchain->diffForHumans() }}</span>
+        </div>
+        @endif
+        <div class="bc-meta-item">
+          <span class="bc-meta-lbl"><i class="fas fa-code-branch"></i> Lote</span>
+          <span class="bc-meta-val" style="font-family:monospace;letter-spacing:0.5px">{{ $lote->codigo_lote }}</span>
         </div>
       </div>
     </div>
+
+    @else
+    <div class="bc-pending">
+      <div class="bc-header">
+        <div class="bc-title">
+          <i class="fas fa-link" style="color:var(--c300)"></i>
+          Registro en Blockchain
+        </div>
+        <div class="pill-pending">
+          <span class="pill-pending-dot"></span>
+          <span class="pill-pending-txt">En proceso</span>
+        </div>
+      </div>
+      <div class="bc-pending-body">
+        <div class="bc-pending-icon-wrap">
+          <i class="fas fa-hourglass-half"></i>
+        </div>
+        <div class="bc-pending-title">Registro en curso</div>
+        <div class="bc-pending-desc">
+          La información de este lote está siendo registrada en la cadena de bloques.
+          Una vez completado, aparecerá aquí el hash de verificación y la marca de tiempo inmutable.
+        </div>
+      </div>
+    </div>
+    @endif
   </div>
+
+  <div class="page-footer">
+    <strong>CaféTrace</strong> — Trazabilidad del café colombiano ·
+    <a href="/">cafetrace.co</a>
+  </div>
+
 </div>
 </div>
+<script>
+function copyHash() {
+  const hash = @json($lote->hash_blockchain ?? '');
+  if (!hash) return;
+  navigator.clipboard.writeText(hash).then(() => {
+    const btn   = document.getElementById('bc-copy-btn');
+    const icon  = document.getElementById('bc-copy-icon');
+    const label = document.getElementById('bc-copy-label');
+    btn.classList.add('copied');
+    icon.className  = 'fas fa-check';
+    label.textContent = '¡Copiado!';
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      icon.className  = 'fas fa-copy';
+      label.textContent = 'Copiar hash';
+    }, 2500);
+  });
+}
+</script>
 @endsection

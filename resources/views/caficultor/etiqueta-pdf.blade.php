@@ -1,300 +1,477 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Etiqueta {{ $lote->codigo_lote }}</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: Arial, sans-serif;
-            background: #fff;
-        }
-        .etiqueta {
-            width: 100%;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 30px;
-            border: 3px solid #d97706;
-        }
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #d97706;
-            padding-bottom: 20px;
-        }
-        .header h1 {
-            color: #d97706;
-            font-size: 32px;
-            margin-bottom: 5px;
-        }
-        .header p {
-            color: #666;
-            font-size: 14px;
-        }
-        .contenido {
-            display: table;
-            width: 100%;
-            margin-bottom: 20px;
-        }
-        .columna-izq {
-            display: table-cell;
-            width: 55%;
-            vertical-align: top;
-            padding-right: 20px;
-        }
-        .columna-der {
-            display: table-cell;
-            width: 45%;
-            vertical-align: top;
-            text-align: center;
-        }
-        .info-lote {
-            margin-bottom: 20px;
-        }
-        .info-lote h2 {
-            font-size: 28px;
-            color: #059669;
-            margin-bottom: 10px;
-        }
-        .codigo-lote {
-            background: #f3f4f6;
-            padding: 10px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        .codigo-lote strong {
-            color: #d97706;
-            font-size: 18px;
-        }
-        .detalles {
-            margin-bottom: 15px;
-        }
-        .detalle-item {
-            padding: 8px 0;
-            border-bottom: 1px solid #e5e7eb;
-            display: table;
-            width: 100%;
-        }
-        .detalle-item:last-child {
-            border-bottom: none;
-        }
-        .detalle-label {
-            display: table-cell;
-            color: #6b7280;
-            font-size: 13px;
-            width: 45%;
-        }
-        .detalle-valor {
-            display: table-cell;
-            font-weight: bold;
-            color: #111827;
-            font-size: 14px;
-            text-align: right;
-        }
-        .qr-section {
-            background: #f9fafb;
-            padding: 20px;
-            border-radius: 12px;
-            border: 2px solid #d97706;
-        }
-        .qr-section h3 {
-            font-size: 16px;
-            color: #059669;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-        .qr-code {
-            text-align: center;
-            margin-bottom: 15px;
-        }
-        .qr-code img {
-            max-width: 250px;
-            height: auto;
-        }
-        .qr-instruccion {
-            font-size: 11px;
-            color: #6b7280;
-            text-align: center;
-            line-height: 1.4;
-        }
-        .badges {
-            margin: 15px 0;
-        }
-        .badge {
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: bold;
-            margin-right: 8px;
-            margin-bottom: 5px;
-        }
-        .badge-organico {
-            background: #d1fae5;
-            color: #065f46;
-            border: 1px solid #059669;
-        }
-        .badge-comercio {
-            background: #dbeafe;
-            color: #1e40af;
-            border: 1px solid #3b82f6;
-        }
-        .caficultor {
-            background: #f0fdf4;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            border-left: 4px solid #059669;
-        }
-        .caficultor h4 {
-            color: #059669;
-            font-size: 14px;
-            margin-bottom: 8px;
-        }
-        .caficultor p {
-            font-size: 12px;
-            color: #4b5563;
-            line-height: 1.5;
-        }
-        .footer {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 2px solid #d97706;
-            text-align: center;
-        }
-        .footer p {
-            font-size: 11px;
-            color: #6b7280;
-            margin-bottom: 5px;
-        }
-        .footer .url {
-            font-size: 10px;
-            color: #9ca3af;
-            word-break: break-all;
-        }
-        .verificacion {
-            background: #fffbeb;
-            border: 1px solid #fbbf24;
-            padding: 12px;
-            border-radius: 8px;
-            margin-top: 15px;
-        }
-        .verificacion p {
-            font-size: 11px;
-            color: #92400e;
-            text-align: center;
-            margin: 0;
-        }
-    </style>
+<meta charset="UTF-8">
+<title>Etiqueta · {{ $lote->codigo_lote }}</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fff;
+    color: #1a0a00;
+    font-size: 13px;
+}
+
+/* ── PÁGINA COMPLETA ── */
+.page {
+    width: 780px;
+    margin: 0 auto;
+    border: 2px solid #6b2f06;
+}
+
+/* ── CABECERA OSCURA ── */
+.top-bar {
+    background: #1e0e05;
+    padding: 18px 28px;
+    border-bottom: 4px solid #d97706;
+}
+.top-inner {
+    display: table;
+    width: 100%;
+}
+.top-brand {
+    display: table-cell;
+    vertical-align: middle;
+    width: 60%;
+}
+.top-brand-name {
+    font-size: 26px;
+    font-weight: bold;
+    color: #fde68a;
+    letter-spacing: 1px;
+}
+.top-brand-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+.top-code {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+}
+.top-code-label {
+    font-size: 9px;
+    color: rgba(255,255,255,0.35);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 4px;
+}
+.top-code-val {
+    font-size: 13px;
+    font-weight: bold;
+    color: #fde68a;
+    font-family: Courier, monospace;
+    letter-spacing: 1px;
+    background: rgba(255,255,255,0.07);
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(253,230,138,0.2);
+}
+
+/* ── BANDA DE VARIEDAD ── */
+.variedad-bar {
+    background: #6b2f06;
+    padding: 10px 28px;
+    display: table;
+    width: 100%;
+}
+.variedad-name {
+    display: table-cell;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff;
+    letter-spacing: -0.3px;
+    vertical-align: middle;
+}
+.variedad-badges {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+}
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-left: 6px;
+}
+.badge-org  { background: #d1fae5; color: #064e3b; border: 1px solid #059669; }
+.badge-just { background: #dbeafe; color: #1e3a8a; border: 1px solid #3b82f6; }
+.badge-score{ background: #fef3c7; color: #78350f; border: 1px solid #d97706; }
+
+/* ── CUERPO PRINCIPAL ── */
+.body-wrap {
+    display: table;
+    width: 100%;
+}
+
+/* ── COLUMNA IZQUIERDA ── */
+.col-left {
+    display: table-cell;
+    width: 55%;
+    padding: 22px 24px;
+    vertical-align: top;
+    border-right: 1px solid #e8ddd0;
+}
+
+/* Sección datos */
+.section-title {
+    font-size: 9px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #b45309;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #f0e6d8;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+}
+.data-table td {
+    padding: 7px 0;
+    border-bottom: 1px solid #f0e6d8;
+    vertical-align: middle;
+}
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+.data-label {
+    color: #8c6a4a;
+    font-size: 11px;
+    width: 45%;
+}
+.data-val {
+    font-weight: bold;
+    font-size: 13px;
+    color: #1a0a00;
+    text-align: right;
+}
+.data-val-accent {
+    font-weight: bold;
+    font-size: 15px;
+    color: #b45309;
+    text-align: right;
+}
+
+/* Productor */
+.productor-box {
+    background: #faf6f0;
+    border: 1px solid #e8ddd0;
+    border-left: 3px solid #6b2f06;
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+}
+.productor-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #b45309;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.productor-name {
+    font-size: 14px;
+    font-weight: bold;
+    color: #1a0a00;
+    margin-bottom: 4px;
+}
+.productor-detail {
+    font-size: 11px;
+    color: #6b4c30;
+    margin-bottom: 3px;
+}
+
+/* Blockchain */
+.blockchain-box {
+    background: #0a1208;
+    border-radius: 6px;
+    padding: 11px 13px;
+    border: 1px solid rgba(34,197,94,0.2);
+}
+.blockchain-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #4ade80;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.blockchain-hash {
+    font-family: Courier, monospace;
+    font-size: 8px;
+    color: rgba(255,255,255,0.45);
+    word-break: break-all;
+    line-height: 1.7;
+}
+.blockchain-date {
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 5px;
+}
+
+/* ── COLUMNA DERECHA (QR) ── */
+.col-right {
+    display: table-cell;
+    width: 45%;
+    padding: 22px 20px;
+    vertical-align: top;
+    text-align: center;
+}
+
+.qr-title {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #b45309;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.qr-wrap {
+    background: #fff;
+    border: 2px solid #6b2f06;
+    border-radius: 10px;
+    padding: 14px;
+    display: inline-block;
+    margin-bottom: 14px;
+}
+.qr-wrap img {
+    width: 220px;
+    height: 220px;
+    display: block;
+}
+
+.qr-instruction {
+    font-size: 11px;
+    color: #6b4c30;
+    line-height: 1.6;
+    margin-bottom: 18px;
+    padding: 0 6px;
+}
+
+/* Verificación */
+.verif-box {
+    background: #fef3c7;
+    border: 1px solid #d97706;
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+}
+.verif-item {
+    font-size: 10px;
+    color: #78350f;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+.verif-item:last-child { margin-bottom: 0; }
+
+/* URL */
+.url-box {
+    background: #f5f0ea;
+    border-radius: 5px;
+    padding: 8px 10px;
+    border: 1px solid #e8ddd0;
+}
+.url-label {
+    font-size: 8.5px;
+    color: #b8967a;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+    margin-bottom: 3px;
+}
+.url-val {
+    font-size: 8px;
+    color: #6b4c30;
+    word-break: break-all;
+    font-family: Courier, monospace;
+    line-height: 1.5;
+}
+
+/* ── FOOTER ── */
+.footer {
+    background: #1e0e05;
+    border-top: 3px solid #d97706;
+    padding: 10px 28px;
+    display: table;
+    width: 100%;
+}
+.footer-left {
+    display: table-cell;
+    vertical-align: middle;
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+}
+.footer-right {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    font-size: 10px;
+    color: rgba(255,255,255,0.25);
+    font-family: Courier, monospace;
+    font-size: 9px;
+}
+</style>
 </head>
 <body>
-    <div class="etiqueta">
-        <!-- Header -->
-        <div class="header">
-            <h1>🌿 CaféTrace</h1>
-            <p>Trazabilidad Verificada de Café Colombiano</p>
-        </div>
+<div class="page">
 
-        <!-- Contenido Principal -->
-        <div class="contenido">
-            <!-- Columna Izquierda -->
-            <div class="columna-izq">
-                <!-- Código del Lote -->
-                <div class="codigo-lote">
-                    <strong>{{ $lote->codigo_lote }}</strong>
-                </div>
-
-                <!-- Info del Lote -->
-                <div class="info-lote">
-                    <h2>{{ $lote->variedad }}</h2>
-                    
-                    @if($lote->es_organico || $lote->comercio_justo)
-                        <div class="badges">
-                            @if($lote->es_organico)
-                                <span class="badge badge-organico">🌱 Orgánico</span>
-                            @endif
-                            @if($lote->comercio_justo)
-                                <span class="badge badge-comercio">🤝 Comercio Justo</span>
-                            @endif
-                        </div>
-                    @endif
-                </div>
-
-                <!-- Detalles -->
-                <div class="detalles">
-                    <div class="detalle-item">
-                        <span class="detalle-label">Peso Total:</span>
-                        <span class="detalle-valor">{{ number_format($lote->peso_kg, 0) }} kg</span>
-                    </div>
-                    <div class="detalle-item">
-                        <span class="detalle-label">Peso Disponible:</span>
-                        <span class="detalle-valor">{{ number_format($lote->peso_disponible, 0) }} kg</span>
-                    </div>
-                    <div class="detalle-item">
-                        <span class="detalle-label">Altura:</span>
-                        <span class="detalle-valor">{{ number_format($lote->altura_msnm, 0) }} msnm</span>
-                    </div>
-                    <div class="detalle-item">
-                        <span class="detalle-label">Fecha de Cosecha:</span>
-                        <span class="detalle-valor">{{ $lote->fecha_cosecha->format('d/m/Y') }}</span>
-                    </div>
-                    @if($lote->puntaje_calidad)
-                        <div class="detalle-item">
-                            <span class="detalle-label">Calidad:</span>
-                            <span class="detalle-valor">⭐ {{ $lote->puntaje_calidad }}/100</span>
-                        </div>
-                    @endif
-                    <div class="detalle-item">
-                        <span class="detalle-label">Precio por kg:</span>
-                        <span class="detalle-valor">${{ number_format($lote->precio_por_kg, 0) }} COP</span>
-                    </div>
-                </div>
-
-                <!-- Info del Caficultor -->
-                <div class="caficultor">
-                    <h4>👨‍🌾 Producido por:</h4>
-                    <p><strong>{{ $lote->caficultor->name }}</strong></p>
-                    @if($lote->caficultor->nombre_finca)
-                        <p>Finca: {{ $lote->caficultor->nombre_finca }}</p>
-                    @endif
-                    @if($lote->caficultor->departamento)
-                        <p>📍 {{ $lote->caficultor->municipio ? $lote->caficultor->municipio . ', ' : '' }}{{ $lote->caficultor->departamento }}</p>
-                    @endif
-                </div>
+    {{-- CABECERA --}}
+    <div class="top-bar">
+        <div class="top-inner">
+            <div class="top-brand">
+                <div class="top-brand-name">CafeTrace</div>
+                <div class="top-brand-sub">Trazabilidad de Cafe Colombiano</div>
             </div>
-
-            <!-- Columna Derecha - QR -->
-            <div class="columna-der">
-                <div class="qr-section">
-                    <h3>Escanea para verificar</h3>
-                    <div class="qr-code">
-                        @if(isset($useSvg) && $useSvg)
-    <img src="data:image/svg+xml;base64,{{ $qrCode }}" alt="QR Code">
-@else
-    <img src="data:image/png;base64,{{ $qrCode }}" alt="QR Code">
-@endif
-                    </div>
-                    <p class="qr-instruccion">
-                        Escanea este código QR con tu celular para ver la trazabilidad completa del lote
-                    </p>
-                </div>
-
-                <div class="verificacion">
-                    <p>✓ Información verificada y autenticada por CaféTrace</p>
-                </div>
+            <div class="top-code">
+                <div class="top-code-label">Codigo de lote</div>
+                <div class="top-code-val">{{ $lote->codigo_lote }}</div>
             </div>
-        </div>
-
-        <!-- Footer -->
-        <div class="footer">
-            <p><strong>CaféTrace</strong> - Sistema de Trazabilidad de Café</p>
-            <p class="url">{{ $url }}</p>
         </div>
     </div>
+
+    {{-- BANDA VARIEDAD --}}
+    <div class="variedad-bar">
+        <span class="variedad-name">Cafe {{ $lote->variedad }}</span>
+        <span class="variedad-badges">
+            @if($lote->es_organico)
+                <span class="badge badge-org">Organico</span>
+            @endif
+            @if($lote->comercio_justo)
+                <span class="badge badge-just">Comercio Justo</span>
+            @endif
+            @if($lote->puntaje_calidad)
+                <span class="badge badge-score">{{ $lote->puntaje_calidad }}/100 SCA</span>
+            @endif
+        </span>
+    </div>
+
+    {{-- CUERPO --}}
+    <div class="body-wrap">
+
+        {{-- COLUMNA IZQUIERDA --}}
+        <div class="col-left">
+
+            <div class="section-title">Informacion del lote</div>
+            <table class="data-table">
+                <tr>
+                    <td class="data-label">Peso total</td>
+                    <td class="data-val">{{ number_format($lote->peso_kg, 0) }} kg</td>
+                </tr>
+                <tr>
+                    <td class="data-label">Disponible</td>
+                    <td class="data-val">{{ number_format($lote->peso_disponible, 0) }} kg</td>
+                </tr>
+                <tr>
+                    <td class="data-label">Altitud</td>
+                    <td class="data-val">{{ number_format($lote->altura_msnm, 0) }} msnm</td>
+                </tr>
+                <tr>
+                    <td class="data-label">Fecha cosecha</td>
+                    <td class="data-val">{{ $lote->fecha_cosecha->format('d/m/Y') }}</td>
+                </tr>
+                @if($lote->fecha_despulpado)
+                <tr>
+                    <td class="data-label">Despulpado</td>
+                    <td class="data-val">{{ $lote->fecha_despulpado->format('d/m/Y') }}</td>
+                </tr>
+                @endif
+                @if($lote->fecha_secado)
+                <tr>
+                    <td class="data-label">Secado</td>
+                    <td class="data-val">{{ $lote->fecha_secado->format('d/m/Y') }}</td>
+                </tr>
+                @endif
+                <tr>
+                    <td class="data-label">Precio por kg</td>
+                    <td class="data-val-accent">${{ number_format($lote->precio_por_kg, 0) }} COP</td>
+                </tr>
+            </table>
+
+            {{-- PRODUCTOR --}}
+            <div class="section-title">Productor</div>
+            <div class="productor-box">
+                <div class="productor-label">Caficultor certificado</div>
+                <div class="productor-name">{{ $lote->caficultor->name }}</div>
+                @if($lote->caficultor->nombre_finca)
+                    <div class="productor-detail">Finca: {{ $lote->caficultor->nombre_finca }}</div>
+                @endif
+                @if($lote->caficultor->municipio || $lote->caficultor->departamento)
+                    <div class="productor-detail">
+                        {{ implode(', ', array_filter([$lote->caficultor->municipio ?? null, $lote->caficultor->departamento ?? null])) }}
+                    </div>
+                @endif
+                @if($lote->caficultor->hectareas)
+                    <div class="productor-detail">{{ $lote->caficultor->hectareas }} hectareas cultivadas</div>
+                @endif
+            </div>
+
+            {{-- BLOCKCHAIN --}}
+            @if($lote->hash_blockchain)
+            <div class="blockchain-box">
+                <div class="blockchain-label">Registro Blockchain verificado</div>
+                <div class="blockchain-hash">{{ $lote->hash_blockchain }}</div>
+                @if($lote->fecha_registro_blockchain)
+                    <div class="blockchain-date">
+                        Registrado: {{ $lote->fecha_registro_blockchain->format('d/m/Y H:i') }} UTC
+                    </div>
+                @endif
+            </div>
+            @endif
+
+        </div>
+
+        {{-- COLUMNA DERECHA --}}
+        <div class="col-right">
+
+            <div class="qr-title">Escanea para verificar trazabilidad</div>
+
+            <div class="qr-wrap">
+                @if(isset($useSvg) && $useSvg)
+                    <img src="data:image/svg+xml;base64,{{ $qrCode }}" alt="QR Code">
+                @else
+                    <img src="data:image/png;base64,{{ $qrCode }}" alt="QR Code">
+                @endif
+            </div>
+
+            <div class="qr-instruction">
+                Apunta la camara de tu celular al codigo QR para acceder a la pagina de trazabilidad completa de este lote.
+            </div>
+
+            <div class="verif-box">
+                <div class="verif-item">Trazabilidad 100% verificada</div>
+                <div class="verif-item">Informacion autentica del productor</div>
+                <div class="verif-item">Proceso documentado paso a paso</div>
+            </div>
+
+            <div class="url-box">
+                <div class="url-label">URL de verificacion</div>
+                <div class="url-val">{{ $url }}</div>
+            </div>
+
+        </div>
+    </div>
+
+    {{-- FOOTER --}}
+    <div class="footer">
+        <div class="footer-left">
+            CafeTrace &mdash; Sistema de Trazabilidad de Cafe &copy; {{ date('Y') }}
+        </div>
+        <div class="footer-right">
+            {{ $lote->codigo_lote }}
+        </div>
+    </div>
+
+</div>
 </body>
 </html>
